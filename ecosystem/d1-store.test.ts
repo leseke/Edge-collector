@@ -93,3 +93,36 @@ test("concurrent history ticks reserve only one page read",async()=>{const {db,s
  await Promise.all([advanceHistory(...args),advanceHistory(...args)]);assert.equal(calls,1);
  assert.equal((await advanceHistory(...args)).status,"done");
 }finally{sqlite.close();}});
+
+async function reflexFixture(db:Database){
+ const m=new D1Memory(db),subject="pokemon_card_base1-4";
+ for(const [id,at,price] of [["old",100,1000],["new",200,1250]] as const){
+ await remember(m,{id,subject,kind:"observation",recordedAt:at+10,occurredAt:at,sourceUrl:"https://api.tcgdex.net/v2/fr/cards/base1-4",evidenceIds:[],statement:JSON.stringify({schema:"edge.ecosystem.commercial.v1",priceKind:"indicative",currency:"EUR",marketLanguage:"UNKNOWN",marketLanguageVerified:false,source:"TCGdex",snapshotId:id,priceMinor:price,sourceUpdatedAt:new Date(at).toISOString()})},at+10);
+ }
+ return {m,subject};
+}
+test("commercial reflex persists both proofs and schedules verification only",async()=>{const {db,sqlite}=database();try{
+ const {commercialReflexCycle}=await import("./commercial-reflex");
+ const {m,subject}=await reflexFixture(db);
+ const initial={...state,outstanding:[]};
+ const r=await commercialReflexCycle(db,"reflex",initial,[subject],300,cyclePolicy);
+ assert.ok(r.committed);
+ if(!r.committed)throw Error("checkpoint conflict");
+ assert.equal(r.result.leads.length,0);
+ assert.deepEqual(r.result.state.outstanding.map(j=>j.kind),["verify"]);
+ const signalId=JSON.parse(r.result.state.outstanding[0].id)[0];
+ const event=await m.get(signalId);
+ assert.deepEqual([...event!.evidenceIds].sort(),["new","old"]);
+ assert.equal(JSON.parse(event!.statement).independentlyVerified,false);
+ const replay=await commercialReflexCycle(db,"reflex",initial,[subject],301,cyclePolicy);
+ assert.ok(replay.committed);
+ if(replay.committed)assert.equal(replay.result.state.outstanding.length,1);
+}finally{sqlite.close();}});
+test("expired commercial reflex cannot renew its own lifetime",async()=>{const {db,sqlite}=database();try{
+ const {commercialReflexes}=await import("./commercial-reflex");
+ const {m,subject}=await reflexFixture(db);
+ const first=await commercialReflexes(m,[subject],300,100);
+ assert.equal(first.length,1);
+ assert.deepEqual(await commercialReflexes(m,[subject],400,100),[]);
+ assert.equal((await m.get(first[0].id))?.recordedAt,300);
+}finally{sqlite.close();}});
