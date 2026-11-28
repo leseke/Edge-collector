@@ -92,6 +92,18 @@ const {dispatchRead}=require(resolve(compiled,"persistent-dispatcher.js"));
   assert.equal((await new HistoryProgress(db).load(head)).state.completed,1);
   assert.equal((await advanceHistory(db,memory,head,Date.now,historyFetch)).status,"done");
   console.log("[D1] Persistent historical cursor validated");
+  const {commercialReflexCycle}=require(resolve(compiled,"commercial-reflex.js"));
+  const reflexNow=Date.now();
+  const reflexInitial={nervous:{resources:{capacity:100,available:80,reserve:20,refillPerMs:1,updatedAt:reflexNow,pending:[]},seen:{},inbox:[]},outstanding:[]};
+  const reflexPolicy={costs:{collect:10,verify:10,archive:5,analyze:20},ttlMs:86400000,marketWindowMs:86400000,adaptation:{windowMs:1000,minSamples:5,minIntervalMs:10,maxIntervalMs:1000}};
+  const reflex=await commercialReflexCycle(db,"commercial-reflex",reflexInitial,subjects,reflexNow,reflexPolicy);
+  assert.equal(reflex.committed,true);
+  assert.equal(reflex.result.leads.length,0);
+  assert.ok(reflex.result.state.outstanding.every(j=>j.kind==="verify"));
+  const reflexReplay=await commercialReflexCycle(db,"commercial-reflex",reflexInitial,subjects,reflexNow,reflexPolicy);
+  assert.equal(reflexReplay.committed,true);
+  assert.equal(reflexReplay.result.processed.length,0);
+  console.log("[D1] Commercial reflex summary",JSON.stringify({processed:reflex.result.processed.length,verificationJobs:reflex.result.state.outstanding.length,deferred:reflex.result.state.nervous.resources.pending.length}));
   console.log("D1 local runtime integration passed");
  }catch(error){console.error("[D1] Integration failure:",error);if(error?.cause)console.error("[D1] Underlying cause:",error.cause);throw error;}finally{await mf.dispose();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
