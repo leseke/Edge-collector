@@ -108,6 +108,11 @@ const {dispatchRead}=require(resolve(compiled,"persistent-dispatcher.js"));
   const pendingReflex=await pendingCommercialSignals(db,"commercial-reflex",reflexNow,reflexPolicy.ttlMs);
   assert.ok(pendingReflex.every(s=>!Object.hasOwn(reflexReplay.result.state.nervous.seen,s.id)));
   console.log("[D1] Commercial delivery receipts checked");
+  const {runCommercialInvestigation}=require(resolve(compiled,"commercial-investigation.js"));
+  const investigation=await runCommercialInvestigation(db,"commercial-reflex",Date.now);
+  assert.equal(investigation.status,reflexReplay.result.state.outstanding.length?"completed":"idle");
+  if(investigation.status==="completed"){assert.equal(investigation.finding.independentlyVerified,false);assert.equal(investigation.finding.demandEstablished,false);}
+  console.log("[D1] Commercial investigation summary",JSON.stringify(investigation));
   console.log("D1 local runtime integration passed");
  }catch(error){console.error("[D1] Integration failure:",error);if(error?.cause)console.error("[D1] Underlying cause:",error.cause);throw error;}finally{await mf.dispose();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
