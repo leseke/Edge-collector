@@ -14,7 +14,7 @@ import type { CycleState } from "./homeostasis";
 function database(){
  const sqlite=new DatabaseSync(":memory:");
  sqlite.exec("PRAGMA foreign_keys=ON");
- for(const f of ["memory.sql","checkpoint.sql","job-lease.sql","job-result.sql","recovery-state.sql","dispatch-lock.sql","external-operation.sql"])sqlite.exec(readFileSync("ecosystem/"+f,"utf8"));
+ for(const f of ["memory.sql","checkpoint.sql","job-lease.sql","job-result.sql","recovery-state.sql","dispatch-lock.sql","external-operation.sql","history-progress.sql"])sqlite.exec(readFileSync("ecosystem/"+f,"utf8"));
  type V=string|number|null;
  class Query implements Statement{
   constructor(readonly sql:string,readonly args:V[]=[]){}
@@ -73,3 +73,23 @@ test("ambiguous external outcome is never automatically replayed",async()=>{cons
 test("concurrent external requests invoke provider at most once",async()=>{const {db,sqlite}=database();try{let calls=0;const invoke=async()=>{calls++;return "{}";};const results=await Promise.all([executeExternal(db,externalRequest,()=>10,invoke),executeExternal(db,{...externalRequest,token:"b"},()=>10,invoke)]);assert.equal(calls,1);assert.equal(results.filter(r=>r.status==="completed").length,1);}finally{sqlite.close();}});
 test("operation ID cannot be reused with different input fingerprint",async()=>{const {db,sqlite}=database();try{await executeExternal(db,externalRequest,()=>10,async()=>"{}");await assert.rejects(executeExternal(db,{...externalRequest,fingerprint:"different"},()=>11,async()=>{throw new Error("must not call");}),/identity conflict/);}finally{sqlite.close();}});
 test("completed external result cannot be changed or deleted",async()=>{const {db,sqlite}=database();try{await executeExternal(db,externalRequest,()=>10,async()=>"{}");assert.throws(()=>sqlite.exec("UPDATE ecosystem_external_operation SET result_json='null'"));assert.throws(()=>sqlite.exec("DELETE FROM ecosystem_external_operation"));}finally{sqlite.close();}});
+
+test("history cursor resumes across instances and reserves retries before reads",async()=>{const {db,sqlite}=database();try{
+ const {advanceHistory,HistoryProgress}=await import("./history-progress");
+ const head="a".repeat(40),archive="b".repeat(40);let now=1000,calls=0;
+ const fetcher:typeof fetch=async()=>{calls++;return calls===1?new Response(JSON.stringify([{sha:archive}])):new Response("",{status:503});};
+ const memory=new D1Memory(db);
+ assert.equal((await advanceHistory(db,memory,head,()=>now,fetcher)).status,"advanced");
+ assert.deepEqual((await new HistoryProgress(db).load(head))?.state.pending,[archive]);
+ assert.equal((await advanceHistory(db,memory,head,()=>now,fetcher)).status,"retry");
+ assert.equal((await advanceHistory(db,memory,head,()=>now,fetcher)).status,"deferred");
+ now+=300000;assert.equal((await advanceHistory(db,memory,head,()=>now,fetcher)).status,"retry");
+ now+=300000;assert.equal((await advanceHistory(db,memory,head,()=>now,fetcher)).status,"blocked");
+ assert.equal((await advanceHistory(db,memory,head,()=>now+300000,fetcher)).status,"blocked");assert.equal(calls,4);
+}finally{sqlite.close();}});
+test("concurrent history ticks reserve only one page read",async()=>{const {db,sqlite}=database();try{
+ const {advanceHistory}=await import("./history-progress");let calls=0;const fetcher:typeof fetch=async()=>{calls++;return new Response("[]");};
+ const args=[db,new D1Memory(db),"a".repeat(40),()=>1000,fetcher] as const;
+ await Promise.all([advanceHistory(...args),advanceHistory(...args)]);assert.equal(calls,1);
+ assert.equal((await advanceHistory(...args)).status,"done");
+}finally{sqlite.close();}});
