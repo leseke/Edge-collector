@@ -14,7 +14,7 @@ import type { CycleState } from "./homeostasis";
 function database(){
  const sqlite=new DatabaseSync(":memory:");
  sqlite.exec("PRAGMA foreign_keys=ON");
- for(const f of ["memory.sql","checkpoint.sql","job-lease.sql","job-result.sql","recovery-state.sql","dispatch-lock.sql","external-operation.sql","history-progress.sql"])sqlite.exec(readFileSync("ecosystem/"+f,"utf8"));
+ for(const f of ["memory.sql","checkpoint.sql","job-lease.sql","job-result.sql","recovery-state.sql","dispatch-lock.sql","external-operation.sql","history-progress.sql","commercial-delivery.sql"])sqlite.exec(readFileSync("ecosystem/"+f,"utf8"));
  type V=string|number|null;
  class Query implements Statement{
   constructor(readonly sql:string,readonly args:V[]=[]){}
@@ -125,4 +125,24 @@ test("expired commercial reflex cannot renew its own lifetime",async()=>{const {
  assert.equal(first.length,1);
  assert.deepEqual(await commercialReflexes(m,[subject],400,100),[]);
  assert.equal((await m.get(first[0].id))?.recordedAt,300);
+}finally{sqlite.close();}});
+
+test("persisted reflex is delivered after restart without recomputing its subject",async()=>{const {db,sqlite}=database();try{
+ const {commercialReflexes,commercialReflexCycle,pendingCommercialSignals}=await import("./commercial-reflex");
+ const {m,subject}=await reflexFixture(db);
+ const first=await commercialReflexes(m,[subject],300,1000);
+ assert.equal(first.length,1);
+ assert.equal((await pendingCommercialSignals(db,"recover",301,1000)).length,1);
+ const initial={...state,outstanding:[]};
+ const result=await commercialReflexCycle(db,"recover",initial,[],301,cyclePolicy);
+ assert.ok(result.committed);
+ if(result.committed)assert.equal(result.result.state.outstanding.length,1);
+ assert.equal((await pendingCommercialSignals(db,"recover",302,1000)).length,0);
+ assert.equal((await pendingCommercialSignals(db,"other",302,1000)).length,1);
+ // Simulate interruption after checkpoint but before receipt.
+ sqlite.exec("DELETE FROM ecosystem_commercial_delivery WHERE scope='recover'");
+ const replay=await commercialReflexCycle(db,"recover",initial,[],302,cyclePolicy);
+ assert.ok(replay.committed);
+ if(replay.committed){assert.equal(replay.result.processed.length,0);assert.equal(replay.result.state.outstanding.length,1);}
+ assert.equal((await pendingCommercialSignals(db,"recover",303,1000)).length,0);
 }finally{sqlite.close();}});
