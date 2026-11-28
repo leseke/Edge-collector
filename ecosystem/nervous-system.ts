@@ -1,10 +1,11 @@
 import { regulate, type Ecosystem, type Job } from "./regulator";
 
-export type SignalKind = "listing.observed" | "evidence.verified" | "evidence.rejected" | "analysis.completed" | "source.failed";
+export type SignalKind = "commercial.variation" | "listing.observed" | "evidence.verified" | "evidence.rejected" | "analysis.completed" | "source.failed";
 export type Signal = { id: string; kind: SignalKind; subject: string; observedAt: number; expiresAt: number };
 export type NervousState = { resources: Ecosystem; seen: Record<string, number>; inbox: Signal[] };
 const routes: Record<SignalKind, readonly Job["kind"][]> = {
   "listing.observed": ["archive", "verify"],
+  "commercial.variation": ["verify"],
   "evidence.verified": ["archive", "analyze"],
   "evidence.rejected": ["archive"],
   "analysis.completed": ["archive"],
