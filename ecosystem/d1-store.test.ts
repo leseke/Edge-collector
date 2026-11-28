@@ -146,3 +146,23 @@ test("persisted reflex is delivered after restart without recomputing its subjec
  if(replay.committed){assert.equal(replay.result.processed.length,0);assert.equal(replay.result.state.outstanding.length,1);}
  assert.equal((await pendingCommercialSignals(db,"recover",303,1000)).length,0);
 }finally{sqlite.close();}});
+
+test("commercial investigator executes admitted verification and records missing coverage without inventing demand",async()=>{const {db,sqlite}=database();try{
+ const {commercialReflexCycle}=await import("./commercial-reflex");
+ const {runCommercialInvestigation}=await import("./commercial-investigation");
+ const {createHash}=await import("node:crypto");
+ const {subject}=await reflexFixture(db);
+ const initial={...state,outstanding:[]};
+ const result=await commercialReflexCycle(db,"investigation",initial,[subject],300,cyclePolicy);
+ assert.ok(result.committed);
+ const at=new Date(250).toISOString();
+ const report=JSON.stringify({schema:"edge.commercial.snapshot.v1",status:"PARTIAL",observed_at:at,observations:[]});
+ const pointer=JSON.stringify({schema:"edge.public.live_capture.v1",snapshot_id:"1-1",status:"PARTIAL",observed_at:at,files:{"report.json":{path:"snapshots/1-1/report.json",sha256:createHash("sha256").update(report).digest("hex")}}});
+ let calls=0;const fetcher:typeof fetch=async(input)=>{calls++;return new Response(String(input).endsWith("latest.json")?pointer:report);};
+ const investigated=await runCommercialInvestigation(db,"investigation",()=>301,fetcher);
+ assert.equal(investigated.status,"completed");
+ if(investigated.status==="completed"){assert.equal(investigated.finding.status,"missing_coverage");assert.equal(investigated.finding.observedPriceMinor,null);assert.equal(investigated.finding.independentlyVerified,false);assert.equal(investigated.finding.demandEstablished,false);}
+ assert.equal((await runCommercialInvestigation(db,"investigation",()=>302,fetcher)).status,"idle");assert.equal(calls,2);
+ const next=await commercialReflexCycle(db,"investigation",initial,[],303,cyclePolicy);
+ assert.ok(next.committed);if(next.committed)assert.equal(next.result.state.outstanding.length,0);
+}finally{sqlite.close();}});
