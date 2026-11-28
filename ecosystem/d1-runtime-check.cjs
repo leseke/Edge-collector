@@ -20,7 +20,7 @@ const {dispatchRead}=require(resolve(compiled,"persistent-dispatcher.js"));
   const db=await mf.getD1Database("DB");
   assert.equal((await db.prepare("SELECT 1 AS ok").first()).ok,1);
   console.log("[D1] Binding responds to SELECT 1");
-  for(const name of ["memory","checkpoint","job-lease","job-result","recovery-state","dispatch-lock","external-operation"]){
+  for(const name of ["memory","checkpoint","job-lease","job-result","recovery-state","dispatch-lock","external-operation","history-progress"]){
    // D1 exec accepts one statement per line; keep complete trigger bodies on one line.
    const sql=readFileSync("ecosystem/"+name+".sql","utf8").replace(/^--.*$/gm,"");
    const statements=sql.match(/CREATE TRIGGER[\s\S]*?END;|CREATE (?:TABLE|INDEX)[\s\S]*?;/gi)||[];
@@ -81,6 +81,17 @@ const {dispatchRead}=require(resolve(compiled,"persistent-dispatcher.js"));
   console.log("[D1] Historical capture summary",JSON.stringify(historical.results));
   console.log("[D1] Historical variation summary",JSON.stringify({subjects:subjects.length,variations:variations.length,coverage:"three pinned historical captures plus latest; indicative changes only"}));
   for(const v of variations){assert.equal(v.executionAllowed,false);assert.ok(await memory.get(v.previousEvidenceId));assert.ok(await memory.get(v.currentEvidenceId));}
+  const {advanceHistory,HistoryProgress}=require(resolve(compiled,"history-progress.js"));
+  const head="1c59a0ae7a465d2f0013b3825e53285fb1b517fd";
+  const archive="c012b45873589b964abd3de830e1a1f35b6d70bc";
+  // Deterministic index fixture; archive contents are real and hash-checked.
+  const historyFetch=async(input,init)=>String(input).startsWith("https://api.github.com/")?new Response(JSON.stringify(new URL(String(input)).searchParams.get("page")==="1"?[{sha:archive}]:[])):fetch(input,init);
+  assert.equal((await advanceHistory(db,memory,head,Date.now,historyFetch)).status,"advanced");
+  assert.deepEqual((await new HistoryProgress(db).load(head)).state.pending,[archive]);
+  assert.equal((await advanceHistory(db,memory,head,Date.now,historyFetch)).status,"advanced");
+  assert.equal((await new HistoryProgress(db).load(head)).state.completed,1);
+  assert.equal((await advanceHistory(db,memory,head,Date.now,historyFetch)).status,"done");
+  console.log("[D1] Persistent historical cursor validated");
   console.log("D1 local runtime integration passed");
  }catch(error){console.error("[D1] Integration failure:",error);if(error?.cause)console.error("[D1] Underlying cause:",error.cause);throw error;}finally{await mf.dispose();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
