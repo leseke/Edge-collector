@@ -20,7 +20,7 @@ const {dispatchRead}=require(resolve(compiled,"persistent-dispatcher.js"));
   const db=await mf.getD1Database("DB");
   assert.equal((await db.prepare("SELECT 1 AS ok").first()).ok,1);
   console.log("[D1] Binding responds to SELECT 1");
-  for(const name of ["memory","checkpoint","job-lease","job-result","recovery-state","dispatch-lock","external-operation","history-progress"]){
+  for(const name of ["memory","checkpoint","job-lease","job-result","recovery-state","dispatch-lock","external-operation","history-progress","commercial-delivery"]){
    // D1 exec accepts one statement per line; keep complete trigger bodies on one line.
    const sql=readFileSync("ecosystem/"+name+".sql","utf8").replace(/^--.*$/gm,"");
    const statements=sql.match(/CREATE TRIGGER[\s\S]*?END;|CREATE (?:TABLE|INDEX)[\s\S]*?;/gi)||[];
@@ -104,6 +104,10 @@ const {dispatchRead}=require(resolve(compiled,"persistent-dispatcher.js"));
   assert.equal(reflexReplay.committed,true);
   assert.equal(reflexReplay.result.processed.length,0);
   console.log("[D1] Commercial reflex summary",JSON.stringify({processed:reflex.result.processed.length,verificationJobs:reflex.result.state.outstanding.length,deferred:reflex.result.state.nervous.resources.pending.length}));
+  const {pendingCommercialSignals}=require(resolve(compiled,"commercial-reflex.js"));
+  const pendingReflex=await pendingCommercialSignals(db,"commercial-reflex",reflexNow,reflexPolicy.ttlMs);
+  assert.ok(pendingReflex.every(s=>!Object.hasOwn(reflexReplay.result.state.nervous.seen,s.id)));
+  console.log("[D1] Commercial delivery receipts checked");
   console.log("D1 local runtime integration passed");
  }catch(error){console.error("[D1] Integration failure:",error);if(error?.cause)console.error("[D1] Underlying cause:",error.cause);throw error;}finally{await mf.dispose();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
