@@ -1,0 +1,53 @@
+import {randomUUID} from "node:crypto";
+import {D1Memory,D1Checkpoints,type Database} from "./d1-store";
+import {JobLeases} from "./job-lease";
+import {pullCommercial} from "./commercial-ingestion";
+import type {MemoryEntry,MemoryStore} from "./memory";
+import type {PriceVariation} from "./commercial-variation";
+
+export type Finding={status:"same_source_consistent"|"same_source_changed"|"same_source_conflict"|"stale_source"|"missing_coverage";eventId:string;subject:string;observedPriceMinor:number|null;sourceUpdatedAt:number|null;evidenceIds:string[];snapshotId:string;independentlyVerified:false;demandEstablished:false};
+function parseEvent(event:MemoryEntry):PriceVariation{
+ const v=JSON.parse(event.statement) as PriceVariation;
+ if(event.kind!=="observation"||v.kind!=="indicative_price_change"||v.subject!==event.subject||v.sourceUrl!==event.sourceUrl||v.currency!=="EUR"||v.independentlyVerified!==false||v.executionAllowed!==false||!Number.isSafeInteger(v.currentMinor)||v.currentMinor<=0||!Number.isSafeInteger(v.currentUpdatedAt)||event.evidenceIds.length!==2||!event.evidenceIds.includes(v.previousEvidenceId)||!event.evidenceIds.includes(v.currentEvidenceId))throw Error("invalid commercial event");
+ return v;
+}
+/** Re-read the publisher, not arbitrary URLs from stored data. Same feed never counts as independent confirmation. */
+export async function investigateCommercial(store:MemoryStore,event:MemoryEntry,now:number,fetcher:typeof fetch=fetch):Promise<Finding>{
+ const v=parseEvent(event);
+ const capture=await pullCommercial(store,now,fetcher);
+ const rows=await store.timeline(event.subject,now,1000);
+ const candidates=rows.flatMap(e=>{
+  if(e.kind!=="observation"||e.sourceUrl!==v.sourceUrl)return [];
+  try{const d=JSON.parse(e.statement);const at=Date.parse(d.sourceUpdatedAt);
+   return d.schema==="edge.ecosystem.commercial.v1"&&d.snapshotId===capture.snapshotId&&d.source===v.source&&d.priceKind==="indicative"&&d.currency==="EUR"&&d.marketLanguage==="UNKNOWN"&&d.marketLanguageVerified===false&&Number.isSafeInteger(d.priceMinor)&&d.priceMinor>0&&Number.isFinite(at)&&at<=e.occurredAt?[{e,price:d.priceMinor as number,at}]:[];
+  }catch{return [];}
+ });
+ const base={eventId:event.id,subject:event.subject,snapshotId:capture.snapshotId,independentlyVerified:false as const,demandEstablished:false as const};
+ if(!candidates.length)return {...base,status:"missing_coverage",observedPriceMinor:null,sourceUpdatedAt:null,evidenceIds:[event.id]};
+ const at=Math.max(...candidates.map(c=>c.at)),latest=candidates.filter(c=>c.at===at);
+ const evidenceIds=[...new Set([event.id,...latest.map(c=>c.e.id)])];
+ if(new Set(latest.map(c=>c.price)).size!==1)return {...base,status:"same_source_conflict",observedPriceMinor:null,sourceUpdatedAt:at,evidenceIds};
+ const price=latest[0].price;
+ const status=at<v.currentUpdatedAt?"stale_source":at===v.currentUpdatedAt&&price!==v.currentMinor?"same_source_conflict":price===v.currentMinor?"same_source_consistent":"same_source_changed";
+ return {...base,status,observedPriceMinor:price,sourceUpdatedAt:at,evidenceIds};
+}
+/** Execute at most one admitted commercial verification. Durable lease fences completion. */
+export async function runCommercialInvestigation(db:Database,scope:string,clock:()=>number,fetcher:typeof fetch=fetch){
+ const now=clock(),checkpoint=await new D1Checkpoints(db).load(scope);
+ if(!checkpoint)return {status:"idle" as const};
+ const memory=new D1Memory(db),leases=new JobLeases(db);
+ for(const job of checkpoint.state.outstanding){
+  if(job.kind!=="verify"||job.dueAt>now)continue;
+  let id:unknown;try{const p=JSON.parse(job.id);if(!Array.isArray(p)||p[1]!=="verify")continue;id=p[0];}catch{continue;}
+  if(typeof id!=="string"||!id.startsWith('["commercial.variation",'))continue;
+  const event=await memory.get(id);if(!event)continue;
+  const cached=await db.prepare("SELECT result_json FROM ecosystem_job_result WHERE scope=? AND job_id=?").bind(scope,job.id).first<{result_json:string}>();
+  if(cached)continue;
+  const token=randomUUID();
+  if(!await leases.claim(scope,job.id,token,now,60000))continue;
+  const finding=await investigateCommercial(memory,event,now,fetcher);
+  const completed=await leases.completeWithResult(scope,job.id,token,clock(),JSON.stringify(finding));
+  return completed?{status:"completed" as const,finding}:{status:"lease_lost" as const};
+ }
+ return {status:"idle" as const};
+}
