@@ -195,3 +195,23 @@ test("commercial investigation persists retries across restarts and stops after 
  const next=await commercialReflexCycle(db,"retry-investigation",initial,[],now+1,cyclePolicy);
  assert.ok(next.committed);if(next.committed)assert.equal(next.result.state.outstanding.length,0);
  }finally{sqlite.close();}});
+
+test("direct TCGdex fallback checks identity and records same-source evidence only",async()=>{const {db,sqlite}=database();try{
+ const {investigateDirect}=await import("./commercial-investigation");
+ const {commercialReflexes}=await import("./commercial-reflex");
+ const m=new D1Memory(db),subject="pokemon_card_base1-4";
+ for(const [id,at,price] of [["direct-old",100,1000],["direct-new",200,1250]] as const){
+ await remember(m,{id,subject,kind:"observation",recordedAt:at+10,occurredAt:at,sourceUrl:"https://api.tcgdex.net/v2/fr/cards/base1-4",evidenceIds:[],statement:JSON.stringify({schema:"edge.ecosystem.commercial.v1",priceKind:"indicative",currency:"EUR",marketLanguage:"UNKNOWN",marketLanguageVerified:false,source:"Cardmarket indication via TCGdex",snapshotId:id,priceMinor:price,sourceUpdatedAt:new Date(at).toISOString()})},at+10);
+ }
+ const signals=await commercialReflexes(m,[subject],300,1000);
+ assert.equal(signals.length,1);
+ const event=(await m.get(signals[0].id))!;
+ let calls=0;
+ const fetcher:typeof fetch=async(input)=>{calls++;assert.equal(String(input),"https://api.tcgdex.net/v2/fr/cards/base1-4");return new Response(JSON.stringify({id:"base1-4",pricing:{cardmarket:{unit:"EUR",low:13.01,updated:new Date(250).toISOString()}}}));};
+ const result=await investigateDirect(m,event,301,fetcher);
+ assert.equal(result.status,"same_source_changed");assert.equal(result.observedPriceMinor,1301);assert.equal(result.readPath,"direct_tcgdex");assert.equal(result.independentlyVerified,false);assert.equal(result.demandEstablished,false);assert.equal(result.snapshotId,null);
+ assert.ok(await m.get(result.evidenceIds[1]));
+ assert.deepEqual(await investigateDirect(m,event,302,fetcher),result);
+ assert.equal(calls,2);
+ await assert.rejects(investigateDirect(m,event,303,async()=>new Response(JSON.stringify({id:"wrong",pricing:{cardmarket:{unit:"EUR",low:13,updated:new Date(250).toISOString()}}}))),/invalid direct observation/);
+ }finally{sqlite.close();}});
