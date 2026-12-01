@@ -166,3 +166,32 @@ test("commercial investigator executes admitted verification and records missing
  const next=await commercialReflexCycle(db,"investigation",initial,[],303,cyclePolicy);
  assert.ok(next.committed);if(next.committed)assert.equal(next.result.state.outstanding.length,0);
 }finally{sqlite.close();}});
+
+test("commercial investigation persists retries across restarts and stops after three failed reads",async()=>{const {db,sqlite}=database();try{
+ const {commercialReflexCycle}=await import("./commercial-reflex");
+ const {runCommercialInvestigation}=await import("./commercial-investigation");
+ const {subject}=await reflexFixture(db);
+ const initial={...state,outstanding:[]};
+ const result=await commercialReflexCycle(db,"retry-investigation",initial,[subject],300,cyclePolicy);
+ assert.ok(result.committed);
+ let now=301,calls=0;
+ const fetcher:typeof fetch=async()=>{calls++;throw Error("offline");};
+ const tick=()=>runCommercialInvestigation(db,"retry-investigation",()=>now,fetcher);
+ assert.equal((await tick()).status,"retry_scheduled");
+ assert.equal((await tick()).status,"idle");
+ now+=299999;assert.equal((await tick()).status,"idle");
+ now++;assert.equal((await tick()).status,"retry_scheduled");
+ now+=300000;assert.equal((await tick()).status,"exhausted");
+ assert.equal((await tick()).status,"idle");
+ assert.equal(calls,3);
+ const row=sqlite.prepare("SELECT attempts FROM ecosystem_investigation_attempt WHERE scope=?").get("retry-investigation");
+ assert.equal(row?.attempts,3);
+ const saved=sqlite.prepare("SELECT result_json FROM ecosystem_job_result WHERE scope=?").get("retry-investigation");
+ const finding=JSON.parse(String(saved?.result_json));
+ assert.equal(finding.status,"attempts_exhausted");
+ assert.equal(finding.observedPriceMinor,null);
+ assert.equal(finding.independentlyVerified,false);
+ assert.equal(finding.demandEstablished,false);
+ const next=await commercialReflexCycle(db,"retry-investigation",initial,[],now+1,cyclePolicy);
+ assert.ok(next.committed);if(next.committed)assert.equal(next.result.state.outstanding.length,0);
+ }finally{sqlite.close();}});
