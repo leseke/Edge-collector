@@ -43,9 +43,29 @@ export async function runCommercialInvestigation(db:Database,scope:string,clock:
   const event=await memory.get(id);if(!event)continue;
   const cached=await db.prepare("SELECT result_json FROM ecosystem_job_result WHERE scope=? AND job_id=?").bind(scope,job.id).first<{result_json:string}>();
   if(cached)continue;
+  const previous=await db.prepare("SELECT attempts,next_at FROM ecosystem_investigation_attempt WHERE scope=? AND job_id=?").bind(scope,job.id).first<{attempts:number;next_at:number}>();
+  if(previous&&previous.next_at>now)continue;
   const token=randomUUID();
   if(!await leases.claim(scope,job.id,token,now,60000))continue;
-  const finding=await investigateCommercial(memory,event,now,fetcher);
+  // Reservation is fenced by the live lease and persisted before any external read.
+  const reservation=await db.prepare("INSERT INTO ecosystem_investigation_attempt(scope,job_id,attempts,next_at) SELECT scope,job_id,1,? FROM ecosystem_job_lease WHERE scope=? AND job_id=? AND token=? AND completed_at IS NULL AND expires_at>? ON CONFLICT(scope,job_id) DO UPDATE SET attempts=ecosystem_investigation_attempt.attempts+1,next_at=excluded.next_at WHERE ecosystem_investigation_attempt.attempts<3 AND ecosystem_investigation_attempt.next_at<=? RETURNING attempts").bind(now+300000,scope,job.id,token,now,now).all<{attempts:number}>();
+  if(!reservation.success||!Array.isArray(reservation.results))throw Error("investigation reservation failed");
+  const attempt=reservation.results[0]?.attempts;
+  const exhausted=async()=>{
+   const finding={status:"attempts_exhausted" as const,eventId:event.id,subject:event.subject,observedPriceMinor:null,sourceUpdatedAt:null,evidenceIds:[event.id],snapshotId:null,independentlyVerified:false as const,demandEstablished:false as const};
+   return await leases.completeWithResult(scope,job.id,token,clock(),JSON.stringify(finding))?{status:"exhausted" as const,finding}:{status:"lease_lost" as const};
+  };
+  if(!attempt){
+   if(previous?.attempts===3)return exhausted();
+   return {status:"lease_lost" as const};
+  }
+  let finding:Finding;
+  try{finding=await investigateCommercial(memory,event,now,fetcher);}
+  catch{
+   if(attempt===3)return exhausted();
+   // Keep the reservation and lease on failure; a later tick may retry after cooldown.
+   return {status:"retry_scheduled" as const,attempt,dueAt:now+300000};
+  }
   const completed=await leases.completeWithResult(scope,job.id,token,clock(),JSON.stringify(finding));
   return completed?{status:"completed" as const,finding}:{status:"lease_lost" as const};
  }
