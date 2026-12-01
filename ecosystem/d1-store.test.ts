@@ -215,3 +215,22 @@ test("direct TCGdex fallback checks identity and records same-source evidence on
  assert.equal(calls,2);
  await assert.rejects(investigateDirect(m,event,303,async()=>new Response(JSON.stringify({id:"wrong",pricing:{cardmarket:{unit:"EUR",low:13,updated:new Date(250).toISOString()}}}))),/invalid direct observation/);
  }finally{sqlite.close();}});
+
+test("publisher failure routes the next admitted attempt to direct TCGdex",async()=>{const {db,sqlite}=database();try{
+ const {commercialReflexCycle}=await import("./commercial-reflex");
+ const {runCommercialInvestigation}=await import("./commercial-investigation");
+ const m=new D1Memory(db),subject="pokemon_card_base1-4";
+ for(const [id,at,price] of [["fallback-old",100,1000],["fallback-new",200,1250]] as const){
+ await remember(m,{id,subject,kind:"observation",recordedAt:at+10,occurredAt:at,sourceUrl:"https://api.tcgdex.net/v2/fr/cards/base1-4",evidenceIds:[],statement:JSON.stringify({schema:"edge.ecosystem.commercial.v1",priceKind:"indicative",currency:"EUR",marketLanguage:"UNKNOWN",marketLanguageVerified:false,source:"Cardmarket indication via TCGdex",snapshotId:id,priceMinor:price,sourceUpdatedAt:new Date(at).toISOString()})},at+10);
+ }
+ const admitted=await commercialReflexCycle(db,"fallback-route",{...state,outstanding:[]},[subject],300,cyclePolicy);
+ assert.ok(admitted.committed);
+ let now=301;const urls:string[]=[];
+ const fetcher:typeof fetch=async(input)=>{const u=String(input);urls.push(u);if(u.includes("raw.githubusercontent.com"))return new Response("",{status:503});return new Response(JSON.stringify({id:"base1-4",pricing:{cardmarket:{unit:"EUR",low:13,updated:new Date(250).toISOString()}}}));};
+ const tick=()=>runCommercialInvestigation(db,"fallback-route",()=>now,fetcher);
+ assert.equal((await tick()).status,"retry_scheduled");
+ now+=300000;const result=await tick();assert.equal(result.status,"completed");
+ if(result.status==="completed"){assert.equal(result.finding.readPath,"direct_tcgdex");assert.equal(result.finding.independentlyVerified,false);}
+ assert.equal(urls.length,2);assert.equal(urls[1],"https://api.tcgdex.net/v2/fr/cards/base1-4");
+ assert.equal((await tick()).status,"idle");
+ }finally{sqlite.close();}});
