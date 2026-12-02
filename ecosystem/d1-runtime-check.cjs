@@ -113,6 +113,14 @@ const {dispatchRead}=require(resolve(compiled,"persistent-dispatcher.js"));
   assert.equal(investigation.status,reflexReplay.result.state.outstanding.length?"completed":"idle");
   if(investigation.status==="completed"){assert.equal(investigation.finding.independentlyVerified,false);assert.equal(investigation.finding.demandEstablished,false);}
   console.log("[D1] Commercial investigation summary",JSON.stringify(investigation));
+  const {advanceGcc,GccProgress}=require(resolve(compiled,"gcc-progress.js"));
+  const gccNow=Date.now();
+  const gccFetch=async(input)=>{const second=new URL(String(input)).searchParams.has("cursor");return new Response(JSON.stringify({results:[],info:{currentPage:second?2:1,nextCursor:second?null:"abcdefghijk"}}),{headers:{"Content-Type":"application/json"}});};
+  assert.equal((await advanceGcc(db,memory,"fixed",()=>gccNow,gccFetch)).status,"ready");
+  assert.equal((await new GccProgress(db).load("fixed")).state.cursor,"abcdefghijk");
+  assert.equal((await advanceGcc(db,memory,"fixed",()=>gccNow,gccFetch)).status,"complete");
+  assert.equal((await advanceGcc(db,memory,"fixed",()=>gccNow,gccFetch)).status,"deferred");
+  console.log("[D1] GCC persistent pagination validated with fixture");
   console.log("D1 local runtime integration passed");
  }catch(error){console.error("[D1] Integration failure:",error);if(error?.cause)console.error("[D1] Underlying cause:",error.cause);throw error;}finally{await mf.dispose();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
