@@ -121,6 +121,13 @@ const {dispatchRead}=require(resolve(compiled,"persistent-dispatcher.js"));
   assert.equal((await advanceGcc(db,memory,"fixed",()=>gccNow,gccFetch)).status,"complete");
   assert.equal((await advanceGcc(db,memory,"fixed",()=>gccNow,gccFetch)).status,"deferred");
   console.log("[D1] GCC persistent pagination validated with fixture");
+  const {runGccTick,gccCoverage}=require(resolve(compiled,"gcc-cycle.js"));
+  const beforeGcc=await gccCoverage(db,gccNow);
+  assert.equal(beforeGcc.coverage.find(x=>x.lane==="auction").observations,null);
+  const cycleGcc=await runGccTick(db,()=>gccNow,async()=>new Response(JSON.stringify({results:[],info:{currentPage:1,nextCursor:null}}),{headers:{"Content-Type":"application/json"}}));
+  assert.deepEqual(cycleGcc.outcomes.map(x=>x.status),["deferred","complete","complete"]);
+  assert.equal(cycleGcc.coverage.marketCensusEstablished,false);
+  console.log("[D1] GCC cycle coverage",JSON.stringify(cycleGcc.coverage));
   console.log("D1 local runtime integration passed");
  }catch(error){console.error("[D1] Integration failure:",error);if(error?.cause)console.error("[D1] Underlying cause:",error.cause);throw error;}finally{await mf.dispose();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
