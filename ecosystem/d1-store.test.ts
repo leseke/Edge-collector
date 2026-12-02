@@ -234,3 +234,27 @@ test("publisher failure routes the next admitted attempt to direct TCGdex",async
  assert.equal(urls.length,2);assert.equal(urls[1],"https://api.tcgdex.net/v2/fr/cards/base1-4");
  assert.equal((await tick()).status,"idle");
  }finally{sqlite.close();}});
+
+test("GCC cursor persists across ticks and refreshes only after completed cycle",async()=>{const {db,sqlite}=database();try{
+ const {advanceGcc,GccProgress}=await import("./gcc-progress");const m=new D1Memory(db);
+ let now=1000;const urls:string[]=[];
+ const fetcher:typeof fetch=async(input)=>{const u=new URL(String(input));urls.push(String(u));const second=u.searchParams.has("cursor");return new Response(JSON.stringify({results:[],info:{currentPage:second?2:1,nextCursor:second?null:"abcdefghijk"}}),{headers:{"Content-Type":"application/json"}});};
+ const tick=()=>advanceGcc(db,m,"fixed",()=>now,fetcher);
+ assert.equal((await tick()).status,"ready");
+ assert.equal((await new GccProgress(db).load("fixed"))?.state.cursor,"abcdefghijk");
+ assert.equal((await tick()).status,"complete");
+ assert.equal((await tick()).status,"deferred");assert.equal(urls.length,2);
+ now+=3600000;assert.equal((await tick()).state.cycle,2);assert.equal(urls.length,3);
+ }finally{sqlite.close();}});
+test("GCC concurrent ticks reserve once and persistent failures block after three attempts",async()=>{const {db,sqlite}=database();try{
+ const {advanceGcc,GccProgress}=await import("./gcc-progress");const m=new D1Memory(db);
+ let now=1000,calls=0;
+ const fetcher:typeof fetch=async()=>{calls++;return new Response("",{status:503});};
+ const tick=()=>advanceGcc(db,m,"auction",()=>now,fetcher);
+ await Promise.all([tick(),tick()]);assert.equal(calls,1);
+ assert.equal((await tick()).status,"deferred");
+ now+=300000;assert.equal((await tick()).status,"retry");
+ now+=300000;assert.equal((await tick()).status,"blocked");
+ now+=3600000;assert.equal((await tick()).status,"blocked");assert.equal(calls,3);
+ assert.equal((await new GccProgress(db).load("auction"))?.state.page,1);
+ }finally{sqlite.close();}});
