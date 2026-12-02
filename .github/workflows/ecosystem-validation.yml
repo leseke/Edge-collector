@@ -2,6 +2,10 @@ name: Ecosystem validation
 on:
   workflow_dispatch:
     inputs:
+      gcc_staging_tick:
+        description: Run one real GCC collection tick on dedicated staging D1
+        type: boolean
+        default: false
       remote_staging:
         description: Validate dedicated remote D1 staging database
         type: boolean
@@ -61,3 +65,29 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           EDGE_STAGING_D1_ID: ${{ vars.EDGE_STAGING_D1_ID }}
         run: node ecosystem/d1-remote-check.cjs
+
+  gcc-staging:
+    needs: ecosystem
+    if: github.ref == 'refs/heads/edge/autonomous-ecosystem-001' && github.event_name == 'workflow_dispatch' && inputs.gcc_staging_tick
+    environment: edge-ecosystem-staging
+    concurrency:
+      group: edge-ecosystem-staging
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compile isolated ecosystem
+        run: |
+          npm install --prefix "${RUNNER_TEMP}/edge-validation" --no-audit --no-fund --ignore-scripts typescript@5.9.3 @types/node@24.10.0
+          "${RUNNER_TEMP}/edge-validation/node_modules/.bin/tsc" --strict --target ES2022 --module commonjs --moduleResolution node --types node --typeRoots "${RUNNER_TEMP}/edge-validation/node_modules/@types" --outDir "${RUNNER_TEMP}/edge-compiled" ecosystem/*.ts
+      - name: Run bounded GCC staging tick
+        env:
+          EDGE_COMPILED: ${{ runner.temp }}/edge-compiled
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          EDGE_STAGING_D1_ID: ${{ vars.EDGE_STAGING_D1_ID }}
+        run: node ecosystem/gcc-staging-tick.cjs
