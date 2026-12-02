@@ -258,3 +258,18 @@ test("GCC concurrent ticks reserve once and persistent failures block after thre
  now+=3600000;assert.equal((await tick()).status,"blocked");assert.equal(calls,3);
  assert.equal((await new GccProgress(db).load("auction"))?.state.page,1);
  }finally{sqlite.close();}});
+
+test("GCC cycle reports unstarted coverage as unknown and isolates failed lanes",async()=>{const {db,sqlite}=database();try{
+ const {runGccTick,gccCoverage}=await import("./gcc-cycle");
+ const initial=await gccCoverage(db,1000);
+ assert.ok(initial.coverage.every(c=>c.status==="not_started"&&c.observations===null));
+ const requests:string[]=[];
+ const fetcher:typeof fetch=async(input)=>{const u=new URL(String(input));const lane=u.searchParams.get("sellingTypeGroup")??"closed";requests.push(lane);if(lane==="AUCTION")return new Response("",{status:503});return new Response(JSON.stringify({results:[],info:{currentPage:1,nextCursor:null}}),{headers:{"Content-Type":"application/json"}});};
+ const result=await runGccTick(db,()=>1000,fetcher);
+ assert.deepEqual(requests,["FIXED_PRICE","AUCTION","closed"]);
+ assert.deepEqual(result.outcomes.map(o=>o.status),["complete","retry","complete"]);
+ assert.equal(result.coverage.coverage[0].observations,0);
+ assert.equal(result.coverage.marketCensusEstablished,false);
+ assert.equal(result.coverage.paidSalesVerified,false);
+ await runGccTick(db,()=>1001,fetcher);assert.equal(requests.length,3);
+ }finally{sqlite.close();}});
