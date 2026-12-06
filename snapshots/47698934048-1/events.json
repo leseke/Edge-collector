@@ -1,0 +1,24 @@
+{
+  "schema": "edge.commercial.events.v1",
+  "events": [
+    {
+      "kind": "AVAILABILITY_CHANGE",
+      "observation_id": "joueclub_42705",
+      "product_id": "lego_42705",
+      "seller": "JoueClub",
+      "field": "availability",
+      "before": "IN_STOCK",
+      "after": "OUT_OF_STOCK",
+      "window_start": "2026-12-06T12:05:47.214351+00:00",
+      "window_end": "2026-12-06T20:39:14.863736+00:00",
+      "previous_snapshot_at": "2026-12-06T12:05:38.781979+00:00",
+      "source_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-friends-42705-la-cabane-chaleureuse-dans-la-foret-5702018060629.html",
+      "evidence_sha256": "7927716277a9613d8be1b73eafc5af1460c20f52a8ba0c4ee8edc92e3b752428",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "876b21d52b8be687834154b39a796aa8ef14b9edab07c7fe356cfe9005e919b7",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "be8fb44a97ae71c66027f95d19fba8f6765b0b7c9a0bdae326317d9bc4df5221"
+    }
+  ]
+}
