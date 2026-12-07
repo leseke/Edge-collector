@@ -91,3 +91,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           EDGE_STAGING_D1_ID: ${{ vars.EDGE_STAGING_D1_ID }}
         run: node ecosystem/gcc-staging-tick.cjs
+      - name: Retain coverage report for isolated preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gcc-staging-coverage
+          path: data/gcc-coverage.json
+          if-no-files-found: warn
+          retention-days: 7
+
