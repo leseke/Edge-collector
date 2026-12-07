@@ -1,7 +1,7 @@
 // Dedicated staging only. No production deployment or automatic paid provider calls.
 const assert=require("node:assert/strict");
 const {resolve}=require("node:path");
-const {readFileSync}=require("node:fs");
+const {readFileSync,mkdirSync,writeFileSync,renameSync}=require("node:fs");
 const {runGccTick}=require(resolve(process.env.EDGE_COMPILED,"gcc-cycle.js"));
 const {CLOUDFLARE_ACCOUNT_ID:account,EDGE_STAGING_D1_ID:database,CLOUDFLARE_API_TOKEN:token}=process.env;
 assert.match(account||"",/^[a-f0-9]{32}$/i);assert.match(database||"",/^[a-f0-9-]{36}$/i);assert.ok(token);
@@ -26,6 +26,9 @@ const db={prepare:sql=>new Statement(sql),async batch(statements){assert.equal(s
   for(const statement of sql.match(/CREATE TRIGGER[\s\S]*?END;|CREATE (?:TABLE|INDEX)[\s\S]*?;/gi)||[])await db.prepare(statement).run();
  }
  const result=await runGccTick(db);
+ mkdirSync("data",{recursive:true});
+ writeFileSync("data/gcc-coverage.json.tmp",JSON.stringify(result.coverage,null,2)+"\n");
+ renameSync("data/gcc-coverage.json.tmp","data/gcc-coverage.json");
  console.log(JSON.stringify(result,null,2));
  if(result.outcomes.some(o=>["internal_error","blocked","retry","conflict"].includes(o.status)))process.exitCode=1;
 })().catch(e=>{console.error(e.message);process.exitCode=1;});
