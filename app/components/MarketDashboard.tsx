@@ -1,3 +1,4 @@
+import { GccCoveragePanel } from "./GccCoveragePanel";
 import { TcgExplorer } from "./TcgExplorer";
 import { getTcgMarketSnapshot, type TcgCard, type CommercialRow } from "../lib/market-data";
 import { EvidenceGuide } from "./EvidenceGuide";
@@ -82,6 +83,7 @@ export async function MarketDashboard() {
       {snapshot.warning && <div className="dashboard-warning" role="status">{snapshot.warning}</div>}
       <TcgExplorer cards={snapshot.cards} tiles={snapshot.cards.map((card, i) => <CardTile key={i} card={card} commercial={snapshot.commercial.filter(row => row.productId === card.productId)} />)} />
     </section>
+    <GccCoveragePanel />
     <EvidenceGuide />
     <section className="dashboard-method">
       <p className="native-eyebrow">CADRE DE LECTURE</p><h2>Ce que ces données disent — et ne disent pas.</h2>
