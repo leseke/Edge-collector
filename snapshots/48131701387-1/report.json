@@ -1,0 +1,1 @@
+{"completed_sale_verified": false, "coverage": "SNAPSHOT_ONLY", "market_offer_evidence": false, "observed_at": "2026-12-08T18:33:59Z", "purchase_authorized": false, "schema": "edge.tcg.scheduled_snapshot.v1", "set_count": 203, "sha256": "30f64847a4b7eac2c53be93a32da0b0a80a78b413b44fa93bbf0a34d6c500721", "source_url": "https://api.tcgdex.net/v2/fr/sets"}
