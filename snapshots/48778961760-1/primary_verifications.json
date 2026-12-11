@@ -1,0 +1,240 @@
+{
+  "schema": "edge.primary.claim_rechecks.v1",
+  "observed_at": "2026-12-11T12:05:12.079765+00:00",
+  "reviewed_at": "2026-10-30T11:27:34Z",
+  "method": "REVIEWED_CLAIMS_WITH_SCHEDULED_SOURCE_RECHECK",
+  "sources": [
+    {
+      "id": "lego_venice_press",
+      "source_url": "https://www.lego.com/en-us/aboutus/news/2026/october/ciao-venice-the-lego-group-floats-new-icons-set",
+      "scope": "MANUFACTURER_PRESS_RELEASE_NOT_FULL_FRENCH_TERMS",
+      "status": "VERIFIED_MATCH",
+      "raw_file": "primary_lego_venice_press.html",
+      "body_sha256": "2634aac6ef542e85a6697db163f330e3ed0950613b28f8cc7cc8910d77acea4c",
+      "assertion_results": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "section_sha256": "428e8e5ab4566d4f787991c1c4be86750bd1840f03ea3236430caca1a8333556"
+    },
+    {
+      "id": "lego_fr_40889_terms",
+      "source_url": "https://www.lego.com/fr-fr/page/lego-offers-promotions/latest-terms-and-conditions",
+      "scope": "FRENCH_PROMOTION_TERMS",
+      "status": "FAILED",
+      "error_type": "ValueError",
+      "error": "Expected exactly one reference-specific terms section"
+    },
+    {
+      "id": "lego_fr_11388_page",
+      "source_url": "https://www.lego.com/fr-fr/product/venetian-neighborhood-11388",
+      "scope": "FRENCH_CATALOGUE_PAGE_NOT_CHECKOUT",
+      "status": "FAILED",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "reviews": [
+    {
+      "candidate_id": "lego_11388",
+      "required_sources": [
+        "lego_venice_press"
+      ],
+      "linked_opportunity_group": "venice_launch_2026_11",
+      "claims": [
+        {
+          "source_id": "lego_fr_11388_page",
+          "kind": "PUBLISHED_CATALOGUE_PRICE",
+          "value": "499.99",
+          "currency": "EUR",
+          "executable_offer_verified": false
+        },
+        {
+          "source_id": "lego_venice_press",
+          "kind": "PUBLISHED_RECOMMENDED_PRICE_EUR",
+          "value": "499.99",
+          "currency": "EUR",
+          "executable_offer_verified": false
+        },
+        {
+          "source_id": "lego_venice_press",
+          "kind": "ANNOUNCED_EARLY_ACCESS",
+          "date": "2026-11-01",
+          "membership_required": "LEGO Insiders"
+        },
+        {
+          "source_id": "lego_venice_press",
+          "kind": "ANNOUNCED_GENERAL_RELEASE",
+          "date": "2026-11-04"
+        },
+        {
+          "source_id": "lego_venice_press",
+          "kind": "ANNOUNCED_LINKED_GIFT",
+          "gift_sku": "40898",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-08",
+          "while_stocks_last": true,
+          "france_complete_terms_verified": false
+        }
+      ],
+      "remove_gaps": [
+        "NO_PRODUCT_SPECIFIC_MANUFACTURER_PUBLICATION_IN_COLLECTED_EVIDENCE"
+      ],
+      "optional_sources": [
+        "lego_fr_11388_page"
+      ],
+      "current_recheck_verified": true,
+      "supported_claims": [
+        {
+          "source_id": "lego_venice_press",
+          "kind": "PUBLISHED_RECOMMENDED_PRICE_EUR",
+          "value": "499.99",
+          "currency": "EUR",
+          "executable_offer_verified": false
+        },
+        {
+          "source_id": "lego_venice_press",
+          "kind": "ANNOUNCED_EARLY_ACCESS",
+          "date": "2026-11-01",
+          "membership_required": "LEGO Insiders"
+        },
+        {
+          "source_id": "lego_venice_press",
+          "kind": "ANNOUNCED_GENERAL_RELEASE",
+          "date": "2026-11-04"
+        },
+        {
+          "source_id": "lego_venice_press",
+          "kind": "ANNOUNCED_LINKED_GIFT",
+          "gift_sku": "40898",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-08",
+          "while_stocks_last": true,
+          "france_complete_terms_verified": false
+        }
+      ],
+      "unsupported_claims": [
+        {
+          "source_id": "lego_fr_11388_page",
+          "kind": "PUBLISHED_CATALOGUE_PRICE",
+          "value": "499.99",
+          "currency": "EUR",
+          "executable_offer_verified": false
+        }
+      ],
+      "recheck_scope": "PARTIAL_REVIEWED_CLAIMS"
+    },
+    {
+      "candidate_id": "lego_40889",
+      "required_sources": [
+        "lego_fr_40889_terms"
+      ],
+      "claims": [
+        {
+          "source_id": "lego_fr_40889_terms",
+          "kind": "GIFT_ELIGIBILITY",
+          "region": "FR",
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-08",
+          "minimum_spend_eur": "130.00",
+          "eligible_goods": "LEGO merchandise",
+          "limit_per_household": 1,
+          "while_stocks_last": true,
+          "standalone_purchase_allowed_under_promotion": false
+        },
+        {
+          "source_id": "lego_fr_40889_terms",
+          "kind": "APPROXIMATE_PROMOTIONAL_VALUE",
+          "value": "19.99",
+          "currency": "EUR",
+          "resale_value_verified": false,
+          "executable_offer_verified": false
+        },
+        {
+          "source_id": "lego_fr_40889_terms",
+          "kind": "GIFT_RETURN_REQUIRED_WITH_ELIGIBLE_RETURN",
+          "value": true
+        }
+      ],
+      "remove_gaps": [
+        "PROMOTION_TERMS_AND_REGION_NOT_VERIFIED",
+        "NO_PRODUCT_SPECIFIC_MANUFACTURER_PUBLICATION_IN_COLLECTED_EVIDENCE"
+      ],
+      "current_recheck_verified": false,
+      "supported_claims": [],
+      "unsupported_claims": [
+        {
+          "source_id": "lego_fr_40889_terms",
+          "kind": "GIFT_ELIGIBILITY",
+          "region": "FR",
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-08",
+          "minimum_spend_eur": "130.00",
+          "eligible_goods": "LEGO merchandise",
+          "limit_per_household": 1,
+          "while_stocks_last": true,
+          "standalone_purchase_allowed_under_promotion": false
+        },
+        {
+          "source_id": "lego_fr_40889_terms",
+          "kind": "APPROXIMATE_PROMOTIONAL_VALUE",
+          "value": "19.99",
+          "currency": "EUR",
+          "resale_value_verified": false,
+          "executable_offer_verified": false
+        },
+        {
+          "source_id": "lego_fr_40889_terms",
+          "kind": "GIFT_RETURN_REQUIRED_WITH_ELIGIBLE_RETURN",
+          "value": true
+        }
+      ],
+      "recheck_scope": "PARTIAL_REVIEWED_CLAIMS"
+    },
+    {
+      "candidate_id": "lego_40898",
+      "required_sources": [
+        "lego_venice_press"
+      ],
+      "linked_opportunity_group": "venice_launch_2026_11",
+      "claims": [
+        {
+          "source_id": "lego_venice_press",
+          "kind": "ANNOUNCED_CONDITIONAL_GIFT",
+          "required_purchase_sku": "11388",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-08",
+          "while_stocks_last": true,
+          "france_complete_terms_verified": false
+        }
+      ],
+      "remove_gaps": [
+        "NO_PRODUCT_SPECIFIC_MANUFACTURER_PUBLICATION_IN_COLLECTED_EVIDENCE"
+      ],
+      "current_recheck_verified": true,
+      "supported_claims": [
+        {
+          "source_id": "lego_venice_press",
+          "kind": "ANNOUNCED_CONDITIONAL_GIFT",
+          "required_purchase_sku": "11388",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-08",
+          "while_stocks_last": true,
+          "france_complete_terms_verified": false
+        }
+      ],
+      "unsupported_claims": [],
+      "recheck_scope": "FULL_REVIEWED_CLAIMS"
+    }
+  ],
+  "unresolved": [
+    "Le cumul 40889 + 40898 sur un même panier n'est pas confirmé.",
+    "Les prix affichés sur des fiches cadeaux et leurs boutons génériques ne démontrent pas une vente séparée exécutable ; aucune commande n'a été testée.",
+    "Les quantités produites, les réimpressions et les prix nets de revente restent inconnus."
+  ]
+}
