@@ -1,0 +1,43 @@
+{
+  "schema": "edge.commercial.events.v1",
+  "events": [
+    {
+      "kind": "RESTOCK_OBSERVED",
+      "observation_id": "joueclub_75639",
+      "product_id": "lego_75639",
+      "seller": "JoueClub",
+      "field": "availability",
+      "before": "OUT_OF_STOCK",
+      "after": "IN_STOCK",
+      "window_start": "2026-12-15T14:03:51.264973+00:00",
+      "window_end": "2026-12-16T07:00:06.915597+00:00",
+      "previous_snapshot_at": "2026-12-15T14:03:42.763046+00:00",
+      "source_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-one-piece-75639-le-bateau-pirate-vogue-merry-5702017818023.html",
+      "evidence_sha256": "4c0fe10dd136183899579ac1e20e41fd59f645eecd6ce443032753951619de14",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "de019f36aba0ac7e9931ef0cb37afc791708862245e989fe9d5c6be5d7bc43a2",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "61bcec6dc30df019e7f1833db76949036d0cae1253a0fb159d588898f682d8cb"
+    },
+    {
+      "kind": "RESTOCK_OBSERVED",
+      "observation_id": "joueclub_42705",
+      "product_id": "lego_42705",
+      "seller": "JoueClub",
+      "field": "availability",
+      "before": "OUT_OF_STOCK",
+      "after": "IN_STOCK",
+      "window_start": "2026-12-15T14:03:54.060322+00:00",
+      "window_end": "2026-12-16T07:00:09.265377+00:00",
+      "previous_snapshot_at": "2026-12-15T14:03:42.763046+00:00",
+      "source_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-friends-42705-la-cabane-chaleureuse-dans-la-foret-5702018060629.html",
+      "evidence_sha256": "dfca511b475f4a471696298a274257dd995ff4e7df9e17ec8d867548c2628aaa",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "830d7057ed29bc0a6fbcb3f0defd1e87eb520bad2c4a20b908ba79b70c9e6f56",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "6e51a526beffda110467ed3f640da45e6cf97fa39a91392ec6501aca58d20a3d"
+    }
+  ]
+}
