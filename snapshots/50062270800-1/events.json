@@ -1,0 +1,62 @@
+{
+  "schema": "edge.commercial.events.v1",
+  "events": [
+    {
+      "kind": "AVAILABILITY_CHANGE",
+      "observation_id": "joueclub_75639",
+      "product_id": "lego_75639",
+      "seller": "JoueClub",
+      "field": "availability",
+      "before": "IN_STOCK",
+      "after": "OUT_OF_STOCK",
+      "window_start": "2026-12-17T06:08:46.492177+00:00",
+      "window_end": "2026-12-17T13:19:43.263616+00:00",
+      "previous_snapshot_at": "2026-12-17T06:08:39.918325+00:00",
+      "source_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-one-piece-75639-le-bateau-pirate-vogue-merry-5702017818023.html",
+      "evidence_sha256": "c06145c92367874f1e553ad00434abe981c932aea05c88e11c2859b07ef5ec0d",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "251f71e070b94d6d5eb076448daee71dec8d6e9197774249d798f59f3a64aad9",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "717f299832c2a0db43aca82ec5c84231ef092aeb9eab0be856de954dad7b61d5"
+    },
+    {
+      "kind": "AVAILABILITY_CHANGE",
+      "observation_id": "joueclub_42705",
+      "product_id": "lego_42705",
+      "seller": "JoueClub",
+      "field": "availability",
+      "before": "IN_STOCK",
+      "after": "OUT_OF_STOCK",
+      "window_start": "2026-12-17T06:08:49.218482+00:00",
+      "window_end": "2026-12-17T13:19:45.323472+00:00",
+      "previous_snapshot_at": "2026-12-17T06:08:39.918325+00:00",
+      "source_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-friends-42705-la-cabane-chaleureuse-dans-la-foret-5702018060629.html",
+      "evidence_sha256": "dff7dbd62987665989092679b57bca9e5278653be3deb7431b7e41d678f57755",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "e27c0f1b2822ab110864416f8840430592c9f7cd1aa2107b406beca32c2b9744",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "1d9722a672b3625e1846be63145e38cd15b9e9107025044834f2f4b5c3a417b7"
+    },
+    {
+      "kind": "AVAILABILITY_CHANGE",
+      "observation_id": "ldlc_discovered_21067",
+      "product_id": "lego_21067",
+      "seller": "LDLC",
+      "field": "availability",
+      "before": "IN_STOCK",
+      "after": "BACKORDER",
+      "window_start": "2026-11-20T21:14:09.817011+00:00",
+      "window_end": "2026-12-17T13:20:01.093225+00:00",
+      "previous_snapshot_at": "2026-11-20T21:13:34.197292+00:00",
+      "source_url": "https://www.ldlc.com/fiche/PB00759971.html",
+      "evidence_sha256": "5dbdeff1e04bf28ab99868d801f6cfd6bec363c9889fe81ec40c3bc2dc3d5e4e",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "fcb78467bc905a7d97f703a123733331f57ce3383f520820ba4009c7c7e7c8ac",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "1136598f0eb84f0d9b1289b40deb016890db8f1314831b4068ad7b88b1f48d14"
+    }
+  ]
+}
