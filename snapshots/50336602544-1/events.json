@@ -1,0 +1,24 @@
+{
+  "schema": "edge.commercial.events.v1",
+  "events": [
+    {
+      "kind": "AVAILABILITY_CHANGE",
+      "observation_id": "kingjouet_75639",
+      "product_id": "lego_75639",
+      "seller": "King Jouet France",
+      "field": "availability",
+      "before": "IN_STOCK",
+      "after": "OUT_OF_STOCK",
+      "window_start": "2026-12-07T13:42:02.718460+00:00",
+      "window_end": "2026-12-18T16:20:01.580853+00:00",
+      "previous_snapshot_at": "2026-12-07T13:41:49.502362+00:00",
+      "source_url": "https://www.king-jouet.com/jeu-jouet/jeux-constructions/lego-planchettes/ref-990051-75639-lego-one-piece-bateau-pirate-vogue-merry.htm",
+      "evidence_sha256": "feefcc7df2b9261570dd7913dd7edd3e53676bf6d8f2f380a830bf0a1a8f2750",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "3d9ea0eeeec9c60b6cf9889443ba25ad57d53b5e86c42c5fbc658ac65c9c7a84",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "b6fa04df6c8959d34d5984b79c2e713d7e50581ceba92f2cf076219f05d00398"
+    }
+  ]
+}
