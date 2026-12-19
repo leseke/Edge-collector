@@ -1,0 +1,187 @@
+{
+  "schema": "edge.commercial.comparisons.v1",
+  "observations": [
+    {
+      "id": "lego_fr_10365",
+      "current_status": "FAILED",
+      "comparison_available": false,
+      "reason": "CURRENT_COLLECTION_FAILED"
+    },
+    {
+      "id": "lagranderecre_10365",
+      "current_status": "FAILED",
+      "comparison_available": false,
+      "reason": "CURRENT_COLLECTION_FAILED"
+    },
+    {
+      "id": "tcgdex_base1-4",
+      "current_status": "OK",
+      "comparison_available": true,
+      "previous_snapshot_at": "2026-12-19T13:19:45.789066+00:00",
+      "previous_observed_at": "2026-12-19T13:19:48.587270+00:00",
+      "current_observed_at": "2026-12-19T18:30:51.948782+00:00",
+      "before_price": "80",
+      "after_price": "80",
+      "before_availability": "UNKNOWN",
+      "after_availability": "UNKNOWN",
+      "previous_evidence_sha256": "7e6f3c2b0b27c674eefa58f0e2a55820bb407acc7e85896a7c4723f7a900299c",
+      "current_evidence_sha256": "5cf9804b1801d4991f9074cf2ced8dad3c5edc528c2bd43fd942f0d9db571dc2",
+      "price_kind": "AGGREGATED_INDICATIVE_LOW",
+      "price_change_pct": "0"
+    },
+    {
+      "id": "tcgdex_swsh3-136",
+      "current_status": "OK",
+      "comparison_available": true,
+      "previous_snapshot_at": "2026-12-19T13:19:45.789066+00:00",
+      "previous_observed_at": "2026-12-19T13:19:48.812225+00:00",
+      "current_observed_at": "2026-12-19T18:30:52.013785+00:00",
+      "before_price": "0.02",
+      "after_price": "0.02",
+      "before_availability": "UNKNOWN",
+      "after_availability": "UNKNOWN",
+      "previous_evidence_sha256": "cfe69610d29f12380cf7b940c6dd342bd34d1f0313bb0867ee1304eafb81f2df",
+      "current_evidence_sha256": "8a75c59cd2884be9702b42e094e61e0f82b4a9f87a5f99667250f61934e93cc9",
+      "price_kind": "AGGREGATED_INDICATIVE_LOW",
+      "price_change_pct": "0"
+    },
+    {
+      "id": "joueclub_10365",
+      "current_status": "FAILED",
+      "comparison_available": false,
+      "reason": "CURRENT_COLLECTION_FAILED"
+    },
+    {
+      "id": "ldlc_75639",
+      "current_status": "OK",
+      "comparison_available": true,
+      "previous_snapshot_at": "2026-12-19T13:19:45.789066+00:00",
+      "previous_observed_at": "2026-12-19T13:19:51.595395+00:00",
+      "current_observed_at": "2026-12-19T18:30:52.877139+00:00",
+      "before_price": "114.95",
+      "after_price": "114.95",
+      "before_availability": "OUT_OF_STOCK",
+      "after_availability": "OUT_OF_STOCK",
+      "previous_evidence_sha256": "08204998a55422059f943938cabb149168a507bd75d0180e415b41e7b6544180",
+      "current_evidence_sha256": "08204998a55422059f943938cabb149168a507bd75d0180e415b41e7b6544180",
+      "price_kind": "ASKING_PRICE",
+      "price_change_pct": "0"
+    },
+    {
+      "id": "kingjouet_75639",
+      "current_status": "FAILED",
+      "comparison_available": false,
+      "reason": "CURRENT_COLLECTION_FAILED"
+    },
+    {
+      "id": "joueclub_75639",
+      "current_status": "FAILED",
+      "comparison_available": false,
+      "reason": "CURRENT_COLLECTION_FAILED"
+    },
+    {
+      "id": "joueclub_11383",
+      "current_status": "FAILED",
+      "comparison_available": false,
+      "reason": "CURRENT_COLLECTION_FAILED"
+    },
+    {
+      "id": "joueclub_42705",
+      "current_status": "FAILED",
+      "comparison_available": false,
+      "reason": "CURRENT_COLLECTION_FAILED"
+    },
+    {
+      "id": "brickshop_11388",
+      "current_status": "FAILED",
+      "comparison_available": false,
+      "reason": "CURRENT_COLLECTION_FAILED"
+    },
+    {
+      "id": "ldlc_discovered_42705",
+      "current_status": "OK",
+      "comparison_available": true,
+      "previous_snapshot_at": "2026-12-19T13:19:45.789066+00:00",
+      "previous_observed_at": "2026-12-19T13:19:59.907134+00:00",
+      "current_observed_at": "2026-12-19T18:30:56.394565+00:00",
+      "before_price": "84.95",
+      "after_price": "84.95",
+      "before_availability": "BACKORDER",
+      "after_availability": "BACKORDER",
+      "previous_evidence_sha256": "fdd3470a154248251f8378d9541298d48c164334950e835e35913fd3226f8090",
+      "current_evidence_sha256": "fdd3470a154248251f8378d9541298d48c164334950e835e35913fd3226f8090",
+      "price_kind": "ASKING_PRICE",
+      "price_change_pct": "0"
+    },
+    {
+      "id": "ldlc_discovered_40744",
+      "current_status": "OK",
+      "comparison_available": true,
+      "previous_snapshot_at": "2026-12-19T13:19:45.789066+00:00",
+      "previous_observed_at": "2026-12-19T13:20:00.848153+00:00",
+      "current_observed_at": "2026-12-19T18:30:56.913839+00:00",
+      "before_price": "12.95",
+      "after_price": "12.95",
+      "before_availability": "OUT_OF_STOCK",
+      "after_availability": "OUT_OF_STOCK",
+      "previous_evidence_sha256": "e4474ab61c8c0bf93c27c78f562aef84727abc45e1f6a61ce0307503ddabcbc0",
+      "current_evidence_sha256": "e4474ab61c8c0bf93c27c78f562aef84727abc45e1f6a61ce0307503ddabcbc0",
+      "price_kind": "ASKING_PRICE",
+      "price_change_pct": "0"
+    },
+    {
+      "id": "ldlc_discovered_11383",
+      "current_status": "OK",
+      "comparison_available": true,
+      "previous_snapshot_at": "2026-12-19T13:19:45.789066+00:00",
+      "previous_observed_at": "2026-12-19T13:20:01.941181+00:00",
+      "current_observed_at": "2026-12-19T18:30:57.463200+00:00",
+      "before_price": "97.95",
+      "after_price": "97.95",
+      "before_availability": "IN_STOCK",
+      "after_availability": "IN_STOCK",
+      "previous_evidence_sha256": "8f51e2210f24c69bcc014d95ba13607a359169a6dc3b06f49f3af5a770d9a2df",
+      "current_evidence_sha256": "8f51e2210f24c69bcc014d95ba13607a359169a6dc3b06f49f3af5a770d9a2df",
+      "price_kind": "ASKING_PRICE",
+      "price_change_pct": "0"
+    },
+    {
+      "id": "ldlc_discovered_42179",
+      "current_status": "OK",
+      "comparison_available": true,
+      "previous_snapshot_at": "2026-12-19T13:19:45.789066+00:00",
+      "previous_observed_at": "2026-12-19T13:20:03.103702+00:00",
+      "current_observed_at": "2026-12-19T18:30:57.982354+00:00",
+      "before_price": "74.95",
+      "after_price": "74.95",
+      "before_availability": "OUT_OF_STOCK",
+      "after_availability": "OUT_OF_STOCK",
+      "previous_evidence_sha256": "52ca4fdd6ff82d3da59108e480cd6e02e4a4a1e68e713dd3903ce4934c62e138",
+      "current_evidence_sha256": "52ca4fdd6ff82d3da59108e480cd6e02e4a4a1e68e713dd3903ce4934c62e138",
+      "price_kind": "ASKING_PRICE",
+      "price_change_pct": "0"
+    },
+    {
+      "id": "ldlc_discovered_75642",
+      "current_status": "OK",
+      "comparison_available": true,
+      "previous_snapshot_at": "2026-12-19T13:19:45.789066+00:00",
+      "previous_observed_at": "2026-12-19T13:20:04.021590+00:00",
+      "current_observed_at": "2026-12-19T18:30:58.531396+00:00",
+      "before_price": "53.95",
+      "after_price": "53.95",
+      "before_availability": "IN_STOCK",
+      "after_availability": "IN_STOCK",
+      "previous_evidence_sha256": "e30a14c968de25d86f98c6b38f9b24877337013e94220b708c94625e6cbd60d2",
+      "current_evidence_sha256": "e30a14c968de25d86f98c6b38f9b24877337013e94220b708c94625e6cbd60d2",
+      "price_kind": "ASKING_PRICE",
+      "price_change_pct": "0"
+    },
+    {
+      "id": "ldlc_discovered_77256",
+      "current_status": "OK",
+      "comparison_available": false,
+      "reason": "BASELINE_ONLY"
+    }
+  ]
+}
