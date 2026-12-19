@@ -1,0 +1,43 @@
+{
+  "schema": "edge.commercial.events.v1",
+  "events": [
+    {
+      "kind": "INDICATIVE_PRICE_CHANGE",
+      "observation_id": "tcgdex_base1-4",
+      "product_id": "pokemon_card_base1-4",
+      "seller": "Cardmarket indication via TCGdex",
+      "field": "price",
+      "before": "85",
+      "after": "80",
+      "window_start": "2026-12-19T06:23:25.804728+00:00",
+      "window_end": "2026-12-19T13:19:48.587270+00:00",
+      "previous_snapshot_at": "2026-12-19T06:23:23.327119+00:00",
+      "source_url": "https://api.tcgdex.net/v2/fr/cards/base1-4",
+      "evidence_sha256": "7e6f3c2b0b27c674eefa58f0e2a55820bb407acc7e85896a7c4723f7a900299c",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "292f2bf9834f1f207cd7d128a5b97b3b1acdaf55d9f003cdaf58022b31732e80",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "a0bf8a41c48027cd6b6da933cc87917ed7ce0f2ed779707110d80f1ba462493e"
+    },
+    {
+      "kind": "AVAILABILITY_CHANGE",
+      "observation_id": "joueclub_75639",
+      "product_id": "lego_75639",
+      "seller": "JoueClub",
+      "field": "availability",
+      "before": "IN_STOCK",
+      "after": "OUT_OF_STOCK",
+      "window_start": "2026-12-19T06:23:30.031445+00:00",
+      "window_end": "2026-12-19T13:19:53.507454+00:00",
+      "previous_snapshot_at": "2026-12-19T06:23:23.327119+00:00",
+      "source_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-one-piece-75639-le-bateau-pirate-vogue-merry-5702017818023.html",
+      "evidence_sha256": "5a5e7193b77a1043a084572c1e07a61e99803f2662611dc328b114600409ac1e",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "8570eff1d3618d9e9fe1324c8bbe3d525a014294bca31b4111d7d5f566d1b6ec",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "682607270a495fef6ac6c65b5f497a27eb2b99c883e8f6217608500152ffc506"
+    }
+  ]
+}
