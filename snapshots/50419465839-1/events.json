@@ -1,0 +1,43 @@
+{
+  "schema": "edge.commercial.events.v1",
+  "events": [
+    {
+      "kind": "RESTOCK_OBSERVED",
+      "observation_id": "joueclub_75639",
+      "product_id": "lego_75639",
+      "seller": "JoueClub",
+      "field": "availability",
+      "before": "OUT_OF_STOCK",
+      "after": "IN_STOCK",
+      "window_start": "2026-12-18T21:12:50.569440+00:00",
+      "window_end": "2026-12-19T00:38:23.995906+00:00",
+      "previous_snapshot_at": "2026-12-18T21:12:44.217650+00:00",
+      "source_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-one-piece-75639-le-bateau-pirate-vogue-merry-5702017818023.html",
+      "evidence_sha256": "f96ed433dfdfd73d8ff686d6bef1cc02142762b30fe47e56a3359237dffc5c6f",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "3587a013e3dc9bd3f95a5b5195dceac133f50a46c53d6cc42884b68501ec6631",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "810f9d1a90e3177c604f720ea0f001e1cc3be56a2cba52f8464739e31f7f94ac"
+    },
+    {
+      "kind": "AVAILABILITY_CHANGE",
+      "observation_id": "ldlc_discovered_75470",
+      "product_id": "lego_75470",
+      "seller": "LDLC",
+      "field": "availability",
+      "before": "PREORDER",
+      "after": "BACKORDER",
+      "window_start": "2026-12-06T02:24:25.954362+00:00",
+      "window_end": "2026-12-19T00:38:46.262515+00:00",
+      "previous_snapshot_at": "2026-12-06T02:23:57.635978+00:00",
+      "source_url": "https://www.ldlc.com/fiche/PB00766992.html",
+      "evidence_sha256": "9e0e6afc5084729f79be0030dd21aaa50b27350cbc98e638b049dbe63f99ca83",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "77100ff5b64bfdc342eaa82d97450400e412823da97b0d57158860b7c2607181",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "1fe26bc7d6649ee228fdf033f09aeac1396cd1afe038e2e8b80dc80196338e44"
+    }
+  ]
+}
