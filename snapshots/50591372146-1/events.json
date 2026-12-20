@@ -1,0 +1,24 @@
+{
+  "schema": "edge.commercial.events.v1",
+  "events": [
+    {
+      "kind": "RESTOCK_OBSERVED",
+      "observation_id": "joueclub_75639",
+      "product_id": "lego_75639",
+      "seller": "JoueClub",
+      "field": "availability",
+      "before": "OUT_OF_STOCK",
+      "after": "IN_STOCK",
+      "window_start": "2026-12-19T22:15:08.661464+00:00",
+      "window_end": "2026-12-20T06:30:09.705191+00:00",
+      "previous_snapshot_at": "2026-12-19T22:15:02.733116+00:00",
+      "source_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-one-piece-75639-le-bateau-pirate-vogue-merry-5702017818023.html",
+      "evidence_sha256": "dcb60a50fa3be2fd47653872d9eadc74b8765291e9ad67be24eff413203cca00",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "0ac3d56fd455cd7788457e62c244dbaadfcea72362fce1b152adb1528af31b0a",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "44b45d5a478da1aa939ca9599b0a00e50d08411035ff9d4dcbd7df1324f38359"
+    }
+  ]
+}
