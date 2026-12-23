@@ -1,0 +1,24 @@
+{
+  "schema": "edge.commercial.events.v1",
+  "events": [
+    {
+      "kind": "AVAILABILITY_CHANGE",
+      "observation_id": "ldlc_discovered_75480",
+      "product_id": "lego_75480",
+      "seller": "LDLC",
+      "field": "availability",
+      "before": "BACKORDER",
+      "after": "PREORDER",
+      "window_start": "2026-12-16T07:00:29.905699+00:00",
+      "window_end": "2026-12-23T23:09:11.408244+00:00",
+      "previous_snapshot_at": "2026-12-16T07:00:01.156585+00:00",
+      "source_url": "https://www.ldlc.com/fiche/PB00766975.html",
+      "evidence_sha256": "ed10577b576e1081eb24fbee67aeb00b744f9223d33fd66fe6b4091b4c9fa140",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "6c234da02c70a1d2f190a5b1bee2bdc1da32115bd77aa17ad9143b82d64d78e5",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "addef2e2c365d6582f85b4456ad3b728bacfa73c4da922bf135afab3a0e83532"
+    }
+  ]
+}
