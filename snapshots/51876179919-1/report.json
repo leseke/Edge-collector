@@ -1,0 +1,658 @@
+{
+  "schema": "edge.commercial.snapshot.v1",
+  "observed_at": "2026-12-26T01:16:08.201059+00:00",
+  "collection_trigger": {
+    "event": "schedule",
+    "run_id": "51876179919",
+    "run_attempt": 1,
+    "schedule_is_delivery_guarantee": false
+  },
+  "observations": [
+    {
+      "id": "lego_fr_10365",
+      "product_id": "lego_10365",
+      "seller": "LEGO France",
+      "url": "https://www.lego.com/fr-fr/product/captain-jack-sparrows-pirate-ship-10365",
+      "observed_at": "2026-12-26T01:16:08.201075+00:00",
+      "status": "FAILED",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "NOT_ASSESSED",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:08.201227+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:16:08.290930+00:00",
+          "status": "FAILED",
+          "error_type": "HTTPError"
+        }
+      ],
+      "error_type": "HTTPError",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "lagranderecre_10365",
+      "product_id": "lego_10365",
+      "seller": "La Grande Recre",
+      "url": "https://www.lagranderecre.fr/jeux-de-construction/jeux-de-construction-en-briques/super-heros-cinema-et-jeux-video/le-bateau-pirate-du-capitaine-jack-sparrow-lego-icons-10365.html",
+      "observed_at": "2026-12-26T01:16:09.447353+00:00",
+      "status": "OK",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "IN_STOCK",
+      "purchase_authorized": false,
+      "source_qualification": "NOT_ASSESSED",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:08.291059+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:16:09.447353+00:00",
+          "status": "OK"
+        }
+      ],
+      "http_status": 200,
+      "final_url": "https://www.lagranderecre.fr/jeux-de-construction/jeux-de-construction-en-briques/super-heros-cinema-et-jeux-video/le-bateau-pirate-du-capitaine-jack-sparrow-lego-icons-10365.html",
+      "body_sha256": "79414e23358746b29578b0bba6c0495ca886832175aea10a9fa09e84ba2a9e58",
+      "raw_file": "lagranderecre_10365.html",
+      "price": "349.99",
+      "currency": "EUR",
+      "product_name": "Le bateau pirate du capitaine Jack Sparrow LEGO Icons 10365",
+      "evidence": {
+        "product": {
+          "name": "Le bateau pirate du capitaine Jack Sparrow LEGO Icons 10365",
+          "sku": "920611",
+          "brand": {
+            "@type": "Brand",
+            "name": "LEGO"
+          }
+        },
+        "offer": {
+          "@type": "Offer",
+          "url": "https://www.lagranderecre.fr/jeux-de-construction/jeux-de-construction-en-briques/super-heros-cinema-et-jeux-video/le-bateau-pirate-du-capitaine-jack-sparrow-lego-icons-10365.html",
+          "priceCurrency": "EUR",
+          "price": 349.99,
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    },
+    {
+      "id": "tcgdex_base1-4",
+      "product_id": "pokemon_card_base1-4",
+      "seller": "Cardmarket indication via TCGdex",
+      "url": "https://api.tcgdex.net/v2/fr/cards/base1-4",
+      "observed_at": "2026-12-26T01:16:09.780359+00:00",
+      "status": "OK",
+      "price_kind": "AGGREGATED_INDICATIVE_LOW",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "NOT_ASSESSED",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:09.464099+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:16:09.780359+00:00",
+          "status": "OK"
+        }
+      ],
+      "http_status": 200,
+      "final_url": "https://api.tcgdex.net/v2/fr/cards/base1-4",
+      "body_sha256": "569523b933662387fcc15d13691b13c663284ebbd1b8393a2c9ef92e8e76a23b",
+      "raw_file": "tcgdex_base1-4.json",
+      "price": "80",
+      "currency": "EUR",
+      "source_updated_at": "2026-12-25T17:04:23.622Z",
+      "sealed_product": false,
+      "market_language_verified": false,
+      "evidence": {
+        "updated": "2026-12-25T17:04:23.622Z",
+        "unit": "EUR",
+        "idProduct": 273699,
+        "avg": 375.08,
+        "low": 80,
+        "trend": 349.06,
+        "avg1": 307.5,
+        "avg7": 418.36,
+        "avg30": 343.17,
+        "avg-holo": null,
+        "low-holo": null,
+        "trend-holo": 123.63,
+        "avg1-holo": 207.4,
+        "avg7-holo": 129.55,
+        "avg30-holo": 202.71
+      }
+    },
+    {
+      "id": "tcgdex_swsh3-136",
+      "product_id": "pokemon_card_swsh3-136",
+      "seller": "Cardmarket indication via TCGdex",
+      "url": "https://api.tcgdex.net/v2/fr/cards/swsh3-136",
+      "observed_at": "2026-12-26T01:16:10.034623+00:00",
+      "status": "OK",
+      "price_kind": "AGGREGATED_INDICATIVE_LOW",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "NOT_ASSESSED",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:09.780693+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:16:10.034623+00:00",
+          "status": "OK"
+        }
+      ],
+      "http_status": 200,
+      "final_url": "https://api.tcgdex.net/v2/fr/cards/swsh3-136",
+      "body_sha256": "1531322a2374835a585ef9dc6430926f17670f8afcb6e2725cbed23e3861a729",
+      "raw_file": "tcgdex_swsh3-136.json",
+      "price": "0.02",
+      "currency": "EUR",
+      "source_updated_at": "2026-12-25T17:04:23.622Z",
+      "sealed_product": false,
+      "market_language_verified": false,
+      "evidence": {
+        "updated": "2026-12-25T17:04:23.622Z",
+        "unit": "EUR",
+        "idProduct": 483559,
+        "avg": 0.08,
+        "low": 0.02,
+        "trend": 0.11,
+        "avg1": 0.06,
+        "avg7": 0.09,
+        "avg30": 0.09,
+        "avg-holo": 0.3,
+        "low-holo": 0.08,
+        "trend-holo": 0.4,
+        "avg1-holo": 0.9,
+        "avg7-holo": 0.34,
+        "avg30-holo": 0.31
+      }
+    },
+    {
+      "id": "joueclub_10365",
+      "product_id": "lego_10365",
+      "seller": "JoueClub",
+      "url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-icons-10365-le-bateau-pirate-du-capitaine-jack-sparrow-5702017829203.html",
+      "observed_at": "2026-12-26T01:16:11.394862+00:00",
+      "status": "OK",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "IN_STOCK",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:10.034897+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:16:11.394862+00:00",
+          "status": "OK"
+        }
+      ],
+      "http_status": 200,
+      "final_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-icons-10365-le-bateau-pirate-du-capitaine-jack-sparrow-5702017829203.html",
+      "body_sha256": "3d3f8b268e73ed7c9ecef43a78ddde7d36cf92e2fdf2efc17ce97b3407ace4a0",
+      "raw_file": "joueclub_10365.html",
+      "price": "349.99",
+      "currency": "EUR",
+      "product_name": "LEGO® ICONS 10365 - LE BATEAU PIRATE DU CAPITAINE JACK SPARROW",
+      "evidence": {
+        "product": {
+          "name": "LEGO® ICONS 10365 - LE BATEAU PIRATE DU CAPITAINE JACK SPARROW",
+          "sku": "5702017829203",
+          "brand": {
+            "@type": "Brand",
+            "name": "LEGO"
+          }
+        },
+        "offer": {
+          "@type": "Offer",
+          "url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-icons-10365-le-bateau-pirate-du-capitaine-jack-sparrow-5702017829203.html",
+          "priceCurrency": "EUR",
+          "price": 349.99,
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    },
+    {
+      "id": "ldlc_75639",
+      "product_id": "lego_75639",
+      "seller": "LDLC",
+      "url": "https://www.ldlc.com/fiche/PB00701668.html",
+      "observed_at": "2026-12-26T01:16:11.413627+00:00",
+      "status": "FAILED",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:11.413680+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:16:36.783108+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        },
+        {
+          "started_at": "2026-12-26T01:16:36.783152+00:00",
+          "timeout_seconds": 15,
+          "finished_at": "2026-12-26T01:16:51.799231+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        }
+      ],
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "kingjouet_75639",
+      "product_id": "lego_75639",
+      "seller": "King Jouet France",
+      "url": "https://www.king-jouet.com/jeu-jouet/jeux-constructions/lego-planchettes/ref-990051-75639-lego-one-piece-bateau-pirate-vogue-merry.htm",
+      "observed_at": "2026-12-26T01:16:51.799290+00:00",
+      "status": "FAILED",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:51.799363+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:16:52.187887+00:00",
+          "status": "FAILED",
+          "error_type": "HTTPError"
+        }
+      ],
+      "error_type": "HTTPError",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "joueclub_75639",
+      "product_id": "lego_75639",
+      "seller": "JoueClub",
+      "url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-one-piece-75639-le-bateau-pirate-vogue-merry-5702017818023.html",
+      "observed_at": "2026-12-26T01:16:53.617695+00:00",
+      "status": "OK",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "OUT_OF_STOCK",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:52.188077+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:16:53.617695+00:00",
+          "status": "OK"
+        }
+      ],
+      "http_status": 200,
+      "final_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-one-piece-75639-le-bateau-pirate-vogue-merry-5702017818023.html",
+      "body_sha256": "c4a2eef4704e88de9a33e11bea1b51861e9c7a9b9184a9b83990c20766ba3b64",
+      "raw_file": "joueclub_75639.html",
+      "price": "103.99",
+      "currency": "EUR",
+      "product_name": "LEGO® ONE PIECE 75639 - LE BATEAU PIRATE VOGUE MERRY",
+      "evidence": {
+        "product": {
+          "name": "LEGO® ONE PIECE 75639 - LE BATEAU PIRATE VOGUE MERRY",
+          "sku": "5702017818023",
+          "brand": {
+            "@type": "Brand",
+            "name": "LEGO"
+          }
+        },
+        "offer": {
+          "@type": "Offer",
+          "url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-one-piece-75639-le-bateau-pirate-vogue-merry-5702017818023.html",
+          "priceCurrency": "EUR",
+          "price": 103.99,
+          "availability": "https://schema.org/OutOfStock"
+        }
+      }
+    },
+    {
+      "id": "joueclub_11383",
+      "product_id": "lego_11383",
+      "seller": "JoueClub",
+      "url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-icons-11383-le-manoir-du-maire-5702018063644.html",
+      "observed_at": "2026-12-26T01:16:54.843383+00:00",
+      "status": "OK",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "IN_STOCK",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:53.635551+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:16:54.843383+00:00",
+          "status": "OK"
+        }
+      ],
+      "http_status": 200,
+      "final_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-icons-11383-le-manoir-du-maire-5702018063644.html",
+      "body_sha256": "059f8bebfb0178e025a8cd12eb32c9f9e0b28a5c7cbb593db62561b27f21f0cc",
+      "raw_file": "joueclub_11383.html",
+      "price": "109.99",
+      "currency": "EUR",
+      "product_name": "LEGO® ICONS 11383 - LE MANOIR DU MAIRE",
+      "evidence": {
+        "product": {
+          "name": "LEGO® ICONS 11383 - LE MANOIR DU MAIRE",
+          "sku": "5702018063644",
+          "brand": {
+            "@type": "Brand",
+            "name": "LEGO"
+          }
+        },
+        "offer": {
+          "@type": "Offer",
+          "url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-icons-11383-le-manoir-du-maire-5702018063644.html",
+          "priceCurrency": "EUR",
+          "price": 109.99,
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    },
+    {
+      "id": "joueclub_42705",
+      "product_id": "lego_42705",
+      "seller": "JoueClub",
+      "url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-friends-42705-la-cabane-chaleureuse-dans-la-foret-5702018060629.html",
+      "observed_at": "2026-12-26T01:16:55.880098+00:00",
+      "status": "OK",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "IN_STOCK",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:54.860857+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:16:55.880098+00:00",
+          "status": "OK"
+        }
+      ],
+      "http_status": 200,
+      "final_url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-friends-42705-la-cabane-chaleureuse-dans-la-foret-5702018060629.html",
+      "body_sha256": "616e4309159ea4fdf35415cb667a8f68984802ef30f9c0f353877d778d130ae3",
+      "raw_file": "joueclub_42705.html",
+      "price": "94.99",
+      "currency": "EUR",
+      "product_name": "LEGO® FRIENDS 42705 - LA CABANE CHALEUREUSE DANS LA FORET",
+      "evidence": {
+        "product": {
+          "name": "LEGO® FRIENDS 42705 - LA CABANE CHALEUREUSE DANS LA FORET",
+          "sku": "5702018060629",
+          "brand": {
+            "@type": "Brand",
+            "name": "LEGO"
+          }
+        },
+        "offer": {
+          "@type": "Offer",
+          "url": "https://www.joueclub.fr/jeux-de-constructions-maquettes/lego-friends-42705-la-cabane-chaleureuse-dans-la-foret-5702018060629.html",
+          "priceCurrency": "EUR",
+          "price": 94.99,
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    },
+    {
+      "id": "brickshop_11388",
+      "product_id": "lego_11388",
+      "seller": "BRICKshop",
+      "url": "https://www.brickshop.eu/lego/lego-icons/lego-11388-venetian-neighbourhood.html",
+      "observed_at": "2026-12-26T01:17:24.264519+00:00",
+      "status": "FAILED",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "DIRECT_RETAILER_PAGE_IDENTITY_CORROBORATED_NOT_CHECKOUT_OR_TRUST_AUDITED",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:16:55.897679+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:17:21.014645+00:00",
+          "status": "FAILED",
+          "error_type": "TimeoutError"
+        },
+        {
+          "started_at": "2026-12-26T01:17:21.014690+00:00",
+          "timeout_seconds": 15,
+          "finished_at": "2026-12-26T01:17:24.264519+00:00",
+          "status": "OK"
+        }
+      ],
+      "http_status": 200,
+      "final_url": "https://www.brickshop.eu/lego/lego-icons/lego-11388-venetian-neighbourhood.html",
+      "body_sha256": "14b04ce94ea41485f2b897fafae4844119e8c9ec788ad7828de7d81791f4458b",
+      "raw_file": "brickshop_11388.html",
+      "error_type": "ValueError",
+      "error": "Uncorroborated online availability"
+    },
+    {
+      "id": "ldlc_discovered_42705",
+      "product_id": "lego_42705",
+      "seller": "LDLC",
+      "url": "https://www.ldlc.com/fiche/PB00743956.html",
+      "observed_at": "2026-12-26T01:17:24.287246+00:00",
+      "status": "FAILED",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:17:24.287295+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:17:49.313613+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        },
+        {
+          "started_at": "2026-12-26T01:17:49.313658+00:00",
+          "timeout_seconds": 15,
+          "finished_at": "2026-12-26T01:18:04.329849+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        }
+      ],
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "ldlc_discovered_40744",
+      "product_id": "lego_40744",
+      "seller": "LDLC",
+      "url": "https://www.ldlc.com/fiche/PB00707328.html",
+      "observed_at": "2026-12-26T01:18:04.329906+00:00",
+      "status": "FAILED",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:18:04.329978+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:18:29.356530+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        },
+        {
+          "started_at": "2026-12-26T01:18:29.356573+00:00",
+          "timeout_seconds": 15,
+          "finished_at": "2026-12-26T01:18:44.372808+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        }
+      ],
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "ldlc_discovered_11383",
+      "product_id": "lego_11383",
+      "seller": "LDLC",
+      "url": "https://www.ldlc.com/fiche/PB00759980.html",
+      "observed_at": "2026-12-26T01:18:44.372865+00:00",
+      "status": "FAILED",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:18:44.372938+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:19:09.399270+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        },
+        {
+          "started_at": "2026-12-26T01:19:09.399313+00:00",
+          "timeout_seconds": 15,
+          "finished_at": "2026-12-26T01:19:24.415537+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        }
+      ],
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "ldlc_discovered_42179",
+      "product_id": "lego_42179",
+      "seller": "LDLC",
+      "url": "https://www.ldlc.com/fiche/PB00731483.html",
+      "observed_at": "2026-12-26T01:19:24.415598+00:00",
+      "status": "FAILED",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:19:24.415671+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:19:49.432620+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        },
+        {
+          "started_at": "2026-12-26T01:19:49.432661+00:00",
+          "timeout_seconds": 15,
+          "finished_at": "2026-12-26T01:20:04.448955+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        }
+      ],
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "ldlc_discovered_75642",
+      "product_id": "lego_75642",
+      "seller": "LDLC",
+      "url": "https://www.ldlc.com/fiche/PB00759565.html",
+      "observed_at": "2026-12-26T01:20:04.449012+00:00",
+      "status": "FAILED",
+      "price_kind": "ASKING_PRICE",
+      "shipping_eur": null,
+      "completed_sale": false,
+      "availability": "UNKNOWN",
+      "purchase_authorized": false,
+      "source_qualification": "ESTABLISHED_RETAILER",
+      "request_attempts": [
+        {
+          "started_at": "2026-12-26T01:20:04.449082+00:00",
+          "timeout_seconds": 25,
+          "finished_at": "2026-12-26T01:20:29.475334+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        },
+        {
+          "started_at": "2026-12-26T01:20:29.475376+00:00",
+          "timeout_seconds": 15,
+          "finished_at": "2026-12-26T01:20:44.491632+00:00",
+          "status": "FAILED",
+          "error_type": "URLError"
+        }
+      ],
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
+    }
+  ],
+  "status": "PARTIAL",
+  "coverage": {
+    "retail_offers_ok": 5,
+    "indicative_prices_ok": 2,
+    "failed_sources": 9,
+    "comparable_observations": 7,
+    "research_monitoring_capacity": 5,
+    "announcements_connected": true,
+    "completed_sales_connected": false,
+    "announcement_sources_ok": 3,
+    "announcement_status": "OK",
+    "discovery_candidates": 149,
+    "discovery_probes": 3,
+    "research_monitoring_targets": 5,
+    "discovery_status": "PARTIAL",
+    "secondary_market_status": "FAILED",
+    "secondary_listing_cards": 0,
+    "verified_net_bundle_advantage": false,
+    "verified_retail_events_followed": 88,
+    "measured_retail_event_windows": 150,
+    "computed_stock_probability_estimates": 3,
+    "missing_target_window_incidents": 95,
+    "products_with_multiple_current_retailers": 1,
+    "seller_review_eligible_in_stock_offers": 0,
+    "unverified_seller_current_prices": 5,
+    "publication_linked_multi_source_cases": 0,
+    "announced_release_cases": 0,
+    "analogue_queries": 88,
+    "analogue_queries_with_sufficient_history": 0,
+    "candidate_assessments": 149,
+    "assessment_status": "OK",
+    "data_policy": "OBSERVED_INPUTS_WITH_SEPARATE_LABELLED_ESTIMATES_V1",
+    "computed_probability_estimates": 3,
+    "primary_review_matches": 1,
+    "primary_review_partial_matches": 1,
+    "primary_source_recheck_status": "PARTIAL",
+    "monthly_history_status": "IMPORTED_NATIVE_SCOPE",
+    "monthly_history_series": 7406,
+    "monthly_trajectory_status": "RETROSPECTIVE_RESEARCH_COMPLETE",
+    "monthly_trajectory_queries": 200,
+    "frozen_forecast_records": 264,
+    "scored_prospective_forecasts": 0
+  }
+}
