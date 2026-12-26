@@ -1,0 +1,129 @@
+{
+  "schema": "edge.mri.stock_event_estimates.v1",
+  "observed_at": "2026-12-26T14:58:14.817275+00:00",
+  "data_kind": "COMPUTED_ESTIMATE_NOT_OBSERVED_FACT",
+  "target": "IN_STOCK_AT_FIRST_CAPTURE_WITHIN_SIX_HOURS_AFTER_HORIZON_FROM_STOCKOUT_DETECTION",
+  "not_a_probability_of": [
+    "restock at any moment during the interval",
+    "sale",
+    "profit",
+    "causal impact"
+  ],
+  "calibrated_for_future_prediction": false,
+  "independence_verified": false,
+  "estimates": [
+    {
+      "horizon_hours": 24,
+      "sample_count": 25,
+      "in_stock_count": 7,
+      "minimum_samples": 5,
+      "event_ids": [
+        "09183a539d6727184a0d712e2d923c5afeb7dcdb7e807b0c660fd5775f0156f0",
+        "09230c9ad856241a9a53897bb9ea7bfec820b49a92e1ea5461ee3b63a0df3455",
+        "0f6e0524347351aa1978914ae52901a0b0763ac41a175ab567c8b3bb19477e63",
+        "10d2ac0111c7fa645f715d2db975706ab391918752b3299b4826bcedd8ef568a",
+        "170208bdbaf2f3564ad9ab931187a388e438dea64cf6c3100af0667085b34fb3",
+        "1d9722a672b3625e1846be63145e38cd15b9e9107025044834f2f4b5c3a417b7",
+        "21afa040a2cc7d848b949ef20d066e6fdf298371c2f9c3740fb8eb028310e727",
+        "3060d7c717011d470b258ec1de4d3628ffaacd7bbd98bc1ce94286c2ba3c3720",
+        "5c4e4689c8d2f02df7f1a54d850453501dfe7f64e120b58fdf41f5e68d8789db",
+        "5e3d9210120c847f41efb5416f4b4fe5140aa1d2975f140529c24abac6e804d9",
+        "63f634c4a22fc64af6dff051be359bb2acf34cebd21b8ee56fc1ca3e622539ff",
+        "682607270a495fef6ac6c65b5f497a27eb2b99c883e8f6217608500152ffc506",
+        "695546122c9a800762842c5fb15474c872143ac97b7cf98f057952be034a8a4e",
+        "717f299832c2a0db43aca82ec5c84231ef092aeb9eab0be856de954dad7b61d5",
+        "76fc55b2441f5be161d7abc1297af9859a8e8fa0df08d52617fc6a5fbd929a53",
+        "786716bab82eb70d5e9ec6980b9b9f17a5c6ebbf36089e42387c4b936fbfdee0",
+        "a6dec792639b861d7faabfbb824897973b9c3e5c824070b6a02505d6e44a83c0",
+        "adde4cb1119865c6749177c5305a4b7a7df3c3a0be4e35bc72e73c59e4142b26",
+        "b0114515e184460620eca8565aeffe2105538ec1facea0b8d361a20efb9f1ecf",
+        "b0ba8e607c5bb19694eedd18109504c7b53b81633e577b95c6c52b4ab59f50ad",
+        "b6ad7fa0ee76bebe609c55415a3eb4c675d15109bbec0327c94af12402e2eabf",
+        "c0f09c3c4f709121db1c726bc5c15191dd502778acde0ccf2ce7fb925e6070ae",
+        "cc6979716697eb097d3c01c9d8dc50634ea59a0c8173d5522964f41ef59a69bd",
+        "e3d6c5220d25240ae87f877f2836d5511722bde3186f232564770dbc87a3e407",
+        "f04dc1ee74e649d2fd955f1257d20defc4a3052e3b7d105f80241d45fa381b01"
+      ],
+      "estimated_probability": 0.28,
+      "binomial_reference_interval_95": [
+        0.14283853850956563,
+        0.47576605190361576
+      ],
+      "status": "ESTIMATED_HISTORICAL_FREQUENCY"
+    },
+    {
+      "horizon_hours": 72,
+      "sample_count": 24,
+      "in_stock_count": 9,
+      "minimum_samples": 5,
+      "event_ids": [
+        "09183a539d6727184a0d712e2d923c5afeb7dcdb7e807b0c660fd5775f0156f0",
+        "09230c9ad856241a9a53897bb9ea7bfec820b49a92e1ea5461ee3b63a0df3455",
+        "10d2ac0111c7fa645f715d2db975706ab391918752b3299b4826bcedd8ef568a",
+        "115316957f8e67caec1804b3d8ab89e0064cee402322a915bfee950d3aaa005a",
+        "170208bdbaf2f3564ad9ab931187a388e438dea64cf6c3100af0667085b34fb3",
+        "1d9722a672b3625e1846be63145e38cd15b9e9107025044834f2f4b5c3a417b7",
+        "21afa040a2cc7d848b949ef20d066e6fdf298371c2f9c3740fb8eb028310e727",
+        "3060d7c717011d470b258ec1de4d3628ffaacd7bbd98bc1ce94286c2ba3c3720",
+        "5c4e4689c8d2f02df7f1a54d850453501dfe7f64e120b58fdf41f5e68d8789db",
+        "5e3d9210120c847f41efb5416f4b4fe5140aa1d2975f140529c24abac6e804d9",
+        "63f634c4a22fc64af6dff051be359bb2acf34cebd21b8ee56fc1ca3e622539ff",
+        "682607270a495fef6ac6c65b5f497a27eb2b99c883e8f6217608500152ffc506",
+        "695546122c9a800762842c5fb15474c872143ac97b7cf98f057952be034a8a4e",
+        "717f299832c2a0db43aca82ec5c84231ef092aeb9eab0be856de954dad7b61d5",
+        "76fc55b2441f5be161d7abc1297af9859a8e8fa0df08d52617fc6a5fbd929a53",
+        "786716bab82eb70d5e9ec6980b9b9f17a5c6ebbf36089e42387c4b936fbfdee0",
+        "849c30f896fb3632a5e4a2e4d48af5ac6593de9eba330ef4fc5bb8c807e21adc",
+        "adde4cb1119865c6749177c5305a4b7a7df3c3a0be4e35bc72e73c59e4142b26",
+        "b0114515e184460620eca8565aeffe2105538ec1facea0b8d361a20efb9f1ecf",
+        "c0f09c3c4f709121db1c726bc5c15191dd502778acde0ccf2ce7fb925e6070ae",
+        "e2b35c7aa72e13be05e76db265e31d22a486403a0f0776cc6ce6b711d8191da4",
+        "f04dc1ee74e649d2fd955f1257d20defc4a3052e3b7d105f80241d45fa381b01",
+        "f10a27f59ec3527a97c51b09e94397a434422c46c57c3fec3c1fa88642c7f799",
+        "fe56b2ec8d96901e6b2078ae4c5fbe48d42e0a9cba98f50be61576d31775269f"
+      ],
+      "estimated_probability": 0.375,
+      "binomial_reference_interval_95": [
+        0.21159367559548778,
+        0.5729003755732572
+      ],
+      "status": "ESTIMATED_HISTORICAL_FREQUENCY"
+    },
+    {
+      "horizon_hours": 168,
+      "sample_count": 22,
+      "in_stock_count": 10,
+      "minimum_samples": 5,
+      "event_ids": [
+        "09183a539d6727184a0d712e2d923c5afeb7dcdb7e807b0c660fd5775f0156f0",
+        "09230c9ad856241a9a53897bb9ea7bfec820b49a92e1ea5461ee3b63a0df3455",
+        "0f6e0524347351aa1978914ae52901a0b0763ac41a175ab567c8b3bb19477e63",
+        "115316957f8e67caec1804b3d8ab89e0064cee402322a915bfee950d3aaa005a",
+        "1d9722a672b3625e1846be63145e38cd15b9e9107025044834f2f4b5c3a417b7",
+        "3060d7c717011d470b258ec1de4d3628ffaacd7bbd98bc1ce94286c2ba3c3720",
+        "5c4e4689c8d2f02df7f1a54d850453501dfe7f64e120b58fdf41f5e68d8789db",
+        "63f634c4a22fc64af6dff051be359bb2acf34cebd21b8ee56fc1ca3e622539ff",
+        "682607270a495fef6ac6c65b5f497a27eb2b99c883e8f6217608500152ffc506",
+        "695546122c9a800762842c5fb15474c872143ac97b7cf98f057952be034a8a4e",
+        "717f299832c2a0db43aca82ec5c84231ef092aeb9eab0be856de954dad7b61d5",
+        "76fc55b2441f5be161d7abc1297af9859a8e8fa0df08d52617fc6a5fbd929a53",
+        "849c30f896fb3632a5e4a2e4d48af5ac6593de9eba330ef4fc5bb8c807e21adc",
+        "b0114515e184460620eca8565aeffe2105538ec1facea0b8d361a20efb9f1ecf",
+        "b0ba8e607c5bb19694eedd18109504c7b53b81633e577b95c6c52b4ab59f50ad",
+        "be8fb44a97ae71c66027f95d19fba8f6765b0b7c9a0bdae326317d9bc4df5221",
+        "c0f09c3c4f709121db1c726bc5c15191dd502778acde0ccf2ce7fb925e6070ae",
+        "cc6979716697eb097d3c01c9d8dc50634ea59a0c8173d5522964f41ef59a69bd",
+        "e2b35c7aa72e13be05e76db265e31d22a486403a0f0776cc6ce6b711d8191da4",
+        "f04dc1ee74e649d2fd955f1257d20defc4a3052e3b7d105f80241d45fa381b01",
+        "fd4f02d8c0d26d155a6f1011a59829473cae8daedaacd68f8875ea20a30e4fc6",
+        "fe56b2ec8d96901e6b2078ae4c5fbe48d42e0a9cba98f50be61576d31775269f"
+      ],
+      "estimated_probability": 0.45454545454545453,
+      "binomial_reference_interval_95": [
+        0.2692029418081331,
+        0.6534020467926505
+      ],
+      "status": "ESTIMATED_HISTORICAL_FREQUENCY"
+    }
+  ]
+}
