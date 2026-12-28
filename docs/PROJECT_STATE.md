@@ -26,3 +26,13 @@ Each session records actual delivered outcomes, code commit IDs, validation evid
 - Actual capture 45380419399-1 (2026-11-24): 16 observations across categories, no declared completed sales. Auction coverage remains unknown. No independent transaction verification.
 - CI at interface commit: [{"name":"Next.js build","status":"completed","conclusion":"success","id":45402073665},{"name":"EDGE MRI offline tests","status":"completed","conclusion":"success","id":45402073828}]. Browser not verified.
 - Next: inspect existing listing collectors and connect real TCG listings and auctions; add production-code contract tests for classification and unknown coverage. No production deployment.
+
+
+## Delivery — native Search Lab planning surface (2026-12-28)
+- Added `app/search/page.tsx`, `app/components/SearchLab.tsx`, `app/search/searchlab.css`, and `app/lib/searchlab-planner.ts`; added `/search` to `app/components/AppShell.tsx` navigation.
+- The new workspace accepts a natural-language TCG query, rejects out-of-scope collectibles, detects known TCG identities and intent families, selects FLIP/FUTURE_CLASSIC horizon, and presents a bounded deterministic query plan plus declared source families. It runs locally in the browser and makes no network/API calls.
+- Explicit limitation shown in UI: this is planning only. It does NOT invoke Python `searchlab.planner`, execute `searchlab.__main__`, contact collectors, retrieve prices, or call AI specialists. The TypeScript planner duplicates the existing deterministic rules as a temporary UI adapter; parity with Python needs dedicated automated cross-language tests before the two implementations can safely evolve independently.
+- Commits: 8246405f9c9aef0d6f54b5515c57ed4a2e7cba0d (planner), a89689e3d168aeb02d9f6b4cfc1a4c29adff7652 (UI), 554cff308966253ef260a5ebd023343b9310a90f (styles), d9d653c1ff6f15610f753ceb0360edc0942867e5 (route), e028777ab535d1bf70e8fe52dc975b3487801d71 (navigation).
+- Branch head at handoff: e028777ab535d1bf70e8fe52dc975b3487801d71. PR #5 remains open, unmerged, base main. Main unchanged.
+- Validation: GitHub Next.js build run 52268893087 was in progress at handoff on the exact branch HEAD; no passing result claimed. Vercel Preview deployment dpl_3SAt2bxTmsoqHxxRy46wL2tMJe7k was QUEUED for the exact same SHA; no browser verification claimed.
+- Next: wait for the exact-SHA CI and Vercel Preview results; fix any build/type errors; then add cross-language parity tests and replace the temporary duplicate with a single executable planning contract before connecting real Search Lab execution.
