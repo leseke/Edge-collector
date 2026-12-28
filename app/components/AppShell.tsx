@@ -6,6 +6,7 @@ const navigation = [
   { href: "/", label: "Vue d'ensemble", short: "Marché", icon: "◫" },
   { href: "/mri", label: "Intelligence de marché", short: "Analyses", icon: "⌁" },
   { href: "/local", label: "Enquête locale", short: "Enquête locale", icon: "⌘" },
+  { href: "/search", label: "Recherche TCG", short: "Recherche TCG", icon: "⌕" },
 ];
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
