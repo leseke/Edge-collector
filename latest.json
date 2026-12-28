@@ -1,29 +1,29 @@
 {
   "schema": "edge.public.live_capture.v1",
-  "snapshot_id": "52212772438-1",
-  "observed_at": "2026-12-28T02:53:48.642986+00:00",
-  "published_at": "2026-12-28T02:55:17.014231+00:00",
+  "snapshot_id": "52287945722-1",
+  "observed_at": "2026-12-28T11:44:33.573088+00:00",
+  "published_at": "2026-12-28T11:46:06.184126+00:00",
   "status": "PARTIAL",
   "files": {
     "report.json": {
-      "path": "snapshots/52212772438-1/report.json",
-      "sha256": "85a950ab440e985e3cf6ef40141af00d036618824e93a15100365c0e840cff87"
+      "path": "snapshots/52287945722-1/report.json",
+      "sha256": "4a6e59d2757222472aa23636826aae0e6223bdfaefb8e541b214a6c7a94cc441"
     },
     "retail_source_context.json": {
-      "path": "snapshots/52212772438-1/retail_source_context.json",
-      "sha256": "459d8b488154c4306f75607256dd31673476e617397dee4c550272a5305715a4"
+      "path": "snapshots/52287945722-1/retail_source_context.json",
+      "sha256": "07a673ccb81d53de222aac51f7b17abfe9d08ac5bdc344d63306eaf76e595ab4"
     },
     "mri_cases.json": {
-      "path": "snapshots/52212772438-1/mri_cases.json",
-      "sha256": "33fd2b56341c0fbd4409a8f33f4354c8e20dae7bd719c00fbdf03cd0030aec65"
+      "path": "snapshots/52287945722-1/mri_cases.json",
+      "sha256": "07aded774b7f4c4e138ab5f1a5b411a97568fae034a73f0a6c214d417b4bca46"
     },
     "collection_coverage.json": {
-      "path": "snapshots/52212772438-1/collection_coverage.json",
-      "sha256": "c543d5372bbd86677e5b2d23ea10409fe94bd137c34a8610adb63d82a76a71a0"
+      "path": "snapshots/52287945722-1/collection_coverage.json",
+      "sha256": "4aa00def380b7518c0dde47b534864da8392a24333c263cf761e2e1e4eee6b07"
     },
     "forecast_evaluations.json": {
-      "path": "snapshots/52212772438-1/forecast_evaluations.json",
-      "sha256": "bde8750359457bdaeb2eae90663c51c4c634454ab5245fd1211ba2604bcbf334"
+      "path": "snapshots/52287945722-1/forecast_evaluations.json",
+      "sha256": "9ae6ed728d25185c768853dfbe06eaeab05bf07044fb618baae6dd8682e1a02c"
     }
   },
   "data_kind": "OBSERVED_MARKET_DATA_WITH_SEPARATE_LABELLED_ESTIMATES",
