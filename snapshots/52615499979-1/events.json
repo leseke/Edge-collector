@@ -1,0 +1,43 @@
+{
+  "schema": "edge.commercial.events.v1",
+  "events": [
+    {
+      "kind": "INDICATIVE_PRICE_CHANGE",
+      "observation_id": "tcgdex_base1-4",
+      "product_id": "pokemon_card_base1-4",
+      "seller": "Cardmarket indication via TCGdex",
+      "field": "price",
+      "before": "60",
+      "after": "80",
+      "window_start": "2026-12-29T13:38:39.584632+00:00",
+      "window_end": "2026-12-29T21:16:22.666111+00:00",
+      "previous_snapshot_at": "2026-12-29T13:38:35.749966+00:00",
+      "source_url": "https://api.tcgdex.net/v2/fr/cards/base1-4",
+      "evidence_sha256": "2f3d34c386aa6c6421b97d02a26303d469527cad54eb08c5915166d2b7a151c4",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "670887a29554d745edb36a3beee142bf1723dd3d3ed4cacdf39bedd670c064dd",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "f426c1275c1ee4c5704586f1444d91aee08b9f5d15f5be116a2d290209b5fae5"
+    },
+    {
+      "kind": "AVAILABILITY_CHANGE",
+      "observation_id": "ldlc_discovered_11384",
+      "product_id": "lego_11384",
+      "seller": "LDLC",
+      "field": "availability",
+      "before": "IN_STOCK",
+      "after": "BACKORDER",
+      "window_start": "2026-12-08T15:36:58.168356+00:00",
+      "window_end": "2026-12-29T21:16:57.905389+00:00",
+      "previous_snapshot_at": "2026-12-08T15:36:28.092865+00:00",
+      "source_url": "https://www.ldlc.com/fiche/PB00731472.html",
+      "evidence_sha256": "6cea88088ebcaf8feb0d4d7607b2e75f2ee60c0b235f9dab48a1449afdfb3d42",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "41ff2dec77622f9e235af554f037ca44c78b837e59428bab019bcde528c185be",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "3af7ce322924ac1962e177fa3c6723db3bad1c9a31fac6697a384488e670654a"
+    }
+  ]
+}
