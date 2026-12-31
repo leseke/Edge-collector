@@ -1,0 +1,24 @@
+{
+  "schema": "edge.commercial.events.v1",
+  "events": [
+    {
+      "kind": "INDICATIVE_PRICE_CHANGE",
+      "observation_id": "tcgdex_base1-4",
+      "product_id": "pokemon_card_base1-4",
+      "seller": "Cardmarket indication via TCGdex",
+      "field": "price",
+      "before": "60",
+      "after": "80",
+      "window_start": "2026-12-30T23:42:27.616106+00:00",
+      "window_end": "2026-12-31T06:38:52.772961+00:00",
+      "previous_snapshot_at": "2026-12-30T23:42:25.392812+00:00",
+      "source_url": "https://api.tcgdex.net/v2/fr/cards/base1-4",
+      "evidence_sha256": "0f6be0f83b84d87bb287879ea9efe98b9ae6f0d821af90744732ceccec2302fc",
+      "fact_type": "OBSERVED_TRANSITION",
+      "previous_evidence_sha256": "d2788ac768d2d257891de2c61abe494bbbb444f42888d3aac79e3d6864b811ee",
+      "causality_proven": false,
+      "buy_signal": false,
+      "id": "12e2ab2f00861493f7b75668e7e7be6fbab161db9870fdec6df4e752cd5cd1ed"
+    }
+  ]
+}
